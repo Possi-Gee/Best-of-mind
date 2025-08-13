@@ -14,13 +14,13 @@ export default function SubjectsPage() {
           <Link href={`/subjects/${subject.id}`} key={subject.id}>
             <Card className={`shadow-lg hover:scale-105 transition-transform duration-300 bg-gradient-to-br ${subject.colorClass}`}>
               <CardHeader>
-                <div className="flex items-center gap-4 text-pink-200">
+                <div className="flex items-center gap-4 text-primary-foreground/90">
                   <subject.icon className="h-10 w-10" />
                   <div>
-                    <CardTitle className="font-headline text-2xl">
+                    <CardTitle className="font-headline text-2xl text-primary-foreground">
                       {subject.name}
                     </CardTitle>
-                    <CardDescription className="text-pink-200/90">
+                    <CardDescription className="text-primary-foreground/80">
                       {subject.description}
                     </CardDescription>
                   </div>
