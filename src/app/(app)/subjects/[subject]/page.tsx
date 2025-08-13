@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Avatar } from '@/components/ui/avatar';
 import { ChevronRight, ArrowLeft, Bot, User, Loader2, Send, Sparkles } from 'lucide-react';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { Input } from '@/components/ui/input';
 import { explainTopic, type ExplainTopicInput } from '@/ai/flows/explain-topic-flow';
 
@@ -24,6 +24,16 @@ export default function SubjectDetailsPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef<null | HTMLDivElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }
+
+  useEffect(() => {
+    scrollToBottom()
+  }, [messages]);
+
 
   const subjectNotes = useMemo(() => {
     if (!subject) return '';
@@ -142,6 +152,7 @@ export default function SubjectDetailsPage() {
                             </div>
                         </div>
                     )}
+                    <div ref={messagesEndRef} />
                 </CardContent>
                 <CardFooter>
                     <div className="flex w-full items-center gap-2">
