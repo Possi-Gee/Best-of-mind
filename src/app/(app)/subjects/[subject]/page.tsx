@@ -153,7 +153,7 @@ export default function SubjectDetailsPage() {
                             value={userInput}
                             onChange={(e) => setUserInput(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                            placeholder="Type your question..."
+                            placeholder={selectedTopic ? "Type your question..." : "Select a topic first"}
                             disabled={!selectedTopic || isLoading}
                         />
                         <Button onClick={handleSendMessage} disabled={!selectedTopic || isLoading || !userInput.trim()}>
