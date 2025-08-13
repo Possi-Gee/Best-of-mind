@@ -1,7 +1,7 @@
 "use client"
 
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { getSubjectById, type Topic } from '@/lib/subjects';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,8 +15,10 @@ interface ChatMessage {
     content: string;
 }
 
-export default function SubjectDetailsPage({ params }: { params: { subject: string } }) {
-  const subject = getSubjectById(params.subject);
+export default function SubjectDetailsPage() {
+  const params = useParams();
+  const subjectId = Array.isArray(params.subject) ? params.subject[0] : params.subject;
+  const subject = getSubjectById(subjectId);
 
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
