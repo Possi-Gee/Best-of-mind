@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { subjects } from '@/lib/subjects';
+import { user } from '@/lib/user';
 
 const quickAccessItems = [
   {
@@ -60,7 +61,7 @@ export default function HomePage() {
       <header className="flex items-center justify-between">
         <div>
           <h1 className="font-headline text-2xl font-bold text-foreground">
-            Welcome, Alex!
+            Welcome, {user.name.split(' ')[0]}!
           </h1>
           <p className="text-muted-foreground">
             Let&apos;s continue your learning adventure.
@@ -68,7 +69,7 @@ export default function HomePage() {
         </div>
         <Avatar className="bg-muted">
             <User className="h-6 w-6 text-muted-foreground"/>
-            <AvatarFallback>A</AvatarFallback>
+            <AvatarFallback>{user.initials}</AvatarFallback>
         </Avatar>
       </header>
 

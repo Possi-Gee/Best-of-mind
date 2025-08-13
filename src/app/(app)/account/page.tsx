@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut, User } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { user } from '@/lib/user';
 
 interface AccountListItem {
   icon: LucideIcon;
@@ -43,11 +44,11 @@ export default function AccountPage() {
         <CardContent className="p-6 flex items-center gap-4">
             <Avatar className="h-16 w-16 bg-muted">
                 <User className="h-8 w-8 text-muted-foreground" />
-                <AvatarFallback>A</AvatarFallback>
+                <AvatarFallback>{user.initials}</AvatarFallback>
             </Avatar>
             <div>
-                <p className="text-lg font-bold text-foreground">Alex Johnson</p>
-                <p className="text-muted-foreground">alex.j@example.com</p>
+                <p className="text-lg font-bold text-foreground">{user.name}</p>
+                <p className="text-muted-foreground">{user.email}</p>
             </div>
         </CardContent>
       </Card>
