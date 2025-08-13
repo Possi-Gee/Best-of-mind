@@ -99,7 +99,63 @@ End of the Cold War:
 - Fall of the Berlin Wall (1989): The symbolic end of the Iron Curtain.
 - Dissolution of the Soviet Union (1991): The official end of the Cold War.`,
         resources: []
-      }
+      },
+      {
+        id: 'american-revolution',
+        title: 'The American Revolution',
+        overview: 'The colonial revolt that took place between 1765 and 1783.',
+        notes: 'The American Revolution was a political upheaval where the Thirteen Colonies in North America joined together to break free from the British Empire, combining to become the United States of America.',
+        resources: []
+      },
+      {
+        id: 'french-revolution',
+        title: 'The French Revolution',
+        overview: 'A period of far-reaching social and political upheaval in France.',
+        notes: 'The French Revolution (1789–1799) was a period of radical social and political change that had a lasting impact on French history and modern Europe.',
+        resources: []
+      },
+      {
+        id: 'ancient-greece',
+        title: 'Ancient Greece',
+        overview: 'The civilization belonging to a period of Greek history from the Greek Dark Ages of the 12th–9th centuries BC to the end of antiquity.',
+        notes: 'Ancient Greece was a civilization that dominated much of the Mediterranean world for hundreds of years. Its culture, philosophy, and political systems have had a profound influence on Western civilization.',
+        resources: []
+      },
+      {
+        id: 'ancient-rome',
+        title: 'Ancient Rome',
+        overview: 'A civilization that grew from a small agricultural community founded on the Italian Peninsula in the 10th century BC.',
+        notes: 'From its origins as a small city-state on the Tiber River in Italy, Rome grew to become one of the largest empires in the ancient world, with a rich history of politics, warfare, and cultural achievements.',
+        resources: []
+      },
+      {
+        id: 'the-renaissance',
+        title: 'The Renaissance',
+        overview: 'A period in European history, from the 14th to the 17th century, regarded as the cultural bridge between the Middle Ages and modern history.',
+        notes: 'The Renaissance was a fervent period of European cultural, artistic, political and economic “rebirth” following the Middle Ages. It was characterized by a surge of interest in Classical scholarship and values.',
+        resources: []
+      },
+      {
+        id: 'the-industrial-revolution',
+        title: 'The Industrial Revolution',
+        overview: 'The transition to new manufacturing processes in Europe and the United States, in the period from about 1760 to sometime between 1820 and 1840.',
+        notes: 'The Industrial Revolution was a period of major industrialization that saw the mechanization of agriculture and textile manufacturing and a revolution in power, including steam ships and railroads, that affected social, cultural and economic conditions.',
+        resources: []
+      },
+      {
+        id: 'us-civil-rights-movement',
+        title: 'The US Civil Rights Movement',
+        overview: 'A decades-long struggle by African Americans to end institutionalized racial discrimination, disenfranchisement and racial segregation in the United States.',
+        notes: 'The Civil Rights Movement was a struggle for social justice that took place mainly during the 1950s and 1960s for Black Americans to gain equal rights under the law in the United States.',
+        resources: []
+      },
+      {
+        id: 'globalization',
+        title: 'Globalization',
+        overview: 'The process of interaction and integration among people, companies, and governments worldwide.',
+        notes: 'Globalization is the word used to describe the growing interdependence of the world’s economies, cultures, and populations, brought about by cross-border trade in goods and services, technology, and flows of investment, people, and information.',
+        resources: []
+      },
     ],
   },
   {
@@ -211,6 +267,62 @@ End of the Cold War:
     -   Area: A = Ï€rÂ².`,
         resources: []
       },
+      {
+        id: 'algebra-2',
+        title: 'Algebra 2',
+        overview: 'Builds on the concepts learned in Algebra 1, with a focus on more advanced topics.',
+        notes: 'Algebra 2 delves into more complex topics such as logarithms, matrices, and complex numbers, preparing students for higher-level mathematics.',
+        resources: []
+      },
+      {
+        id: 'trigonometry',
+        title: 'Trigonometry',
+        overview: 'The study of the relationships between the sides and angles of triangles.',
+        notes: 'Trigonometry is a branch of mathematics that studies relationships between side lengths and angles of triangles. The field emerged in the Hellenistic world during the 3rd century BC from applications of geometry to astronomical studies.',
+        resources: []
+      },
+      {
+        id: 'pre-calculus',
+        title: 'Pre-Calculus',
+        overview: 'A course that combines concepts from algebra and trigonometry to prepare students for the study of calculus.',
+        notes: 'Pre-calculus is a course of mathematics that is a prerequisite for the study of calculus. It covers a variety of topics including functions, graphing, and trigonometry.',
+        resources: []
+      },
+      {
+        id: 'calculus',
+        title: 'Calculus',
+        overview: 'The mathematical study of continuous change.',
+        notes: 'Calculus is the mathematical study of continuous change, in the same way that geometry is the study of shape and algebra is the study of generalizations of arithmetic operations.',
+        resources: []
+      },
+      {
+        id: 'statistics',
+        title: 'Statistics',
+        overview: 'The discipline that concerns the collection, organization, analysis, interpretation, and presentation of data.',
+        notes: 'Statistics is a branch of applied mathematics that involves the collection, description, analysis, and inference of conclusions from quantitative data.',
+        resources: []
+      },
+      {
+        id: 'linear-algebra',
+        title: 'Linear Algebra',
+        overview: 'A branch of mathematics that studies vectors, vector spaces, linear transformations, and systems of linear equations.',
+        notes: 'Linear algebra is central to almost all areas of mathematics. For instance, linear algebra is fundamental in modern presentations of geometry, including for defining basic objects such as lines, planes and rotations.',
+        resources: []
+      },
+      {
+        id: 'discrete-mathematics',
+        title: 'Discrete Mathematics',
+        overview: 'The study of mathematical structures that are fundamentally discrete rather than continuous.',
+        notes: 'In contrast to real numbers that have the property of varying "smoothly", the objects studied in discrete mathematics – such as integers, graphs, and statements in logic – do not vary smoothly in this way, but have distinct, separated values.',
+        resources: []
+      },
+      {
+        id: 'differential-equations',
+        title: 'Differential Equations',
+        overview: 'A mathematical equation that relates some function with its derivatives.',
+        notes: 'In applications, the functions generally represent physical quantities, the derivatives represent their rates of change, and the differential equation defines a relationship between the two.',
+        resources: []
+      },
     ],
   },
   {
@@ -307,6 +419,62 @@ Anaerobic Respiration (Fermentation):
     -   Alcoholic Fermentation (in yeast): Pyruvate is converted to alcohol and COâ‚‚.`,
         resources: []
       },
+      {
+        id: 'genetics-and-dna',
+        title: 'Genetics and DNA',
+        overview: 'The study of heredity and the variation of inherited characteristics.',
+        notes: 'Genetics is the study of genes, genetic variation, and heredity in living organisms. It is generally considered a field of biology, but intersects frequently with many other life sciences.',
+        resources: []
+      },
+      {
+        id: 'evolution',
+        title: 'Evolution',
+        overview: 'The process by which different kinds of living organisms are thought to have developed and diversified from earlier forms during the history of the earth.',
+        notes: 'Evolution is change in the heritable characteristics of biological populations over successive generations. These characteristics are the expressions of genes that are passed on from parent to offspring during reproduction.',
+        resources: []
+      },
+      {
+        id: 'chemistry-of-life',
+        title: 'The Chemistry of Life',
+        overview: 'The study of the chemical processes that occur in living organisms.',
+        notes: 'Biochemistry, sometimes called biological chemistry, is the study of chemical processes within and relating to living organisms. It is a sub-discipline of both biology and chemistry.',
+        resources: []
+      },
+      {
+        id: 'human-anatomy-and-physiology',
+        title: 'Human Anatomy and Physiology',
+        overview: 'The study of the structure and function of the human body.',
+        notes: 'Anatomy is the study of the structure and relationship between body parts. Physiology is the study of the function of body parts and the body as a whole.',
+        resources: []
+      },
+      {
+        id: 'ecology',
+        title: 'Ecology',
+        overview: 'The branch of biology that deals with the relations of organisms to one another and to their physical surroundings.',
+        notes: 'Ecology is the study of the relationships between living organisms, including humans, and their physical environment. It seeks to understand the vital connections between plants and animals and the world around them.',
+        resources: []
+      },
+      {
+        id: 'newtons-laws-of-motion',
+        title: 'Newton\'s Laws of Motion',
+        overview: 'Three physical laws that, together, laid the foundation for classical mechanics.',
+        notes: 'Newton\'s laws of motion are three physical laws that, together, laid the foundation for classical mechanics. They describe the relationship between a body and the forces acting upon it, and its motion in response to those forces.',
+        resources: []
+      },
+      {
+        id: 'thermodynamics',
+        title: 'Thermodynamics',
+        overview: 'The branch of physics that deals with heat, work, and temperature, and their relation to energy, radiation, and physical properties of matter.',
+        notes: 'Thermodynamics is the branch of physics that deals with the relationships between heat and other forms of energy. In particular, it describes how thermal energy is converted to and from other forms of energy and how it affects matter.',
+        resources: []
+      },
+      {
+        id: 'electricity-and-magnetism',
+        title: 'Electricity and Magnetism',
+        overview: 'The study of the electromagnetic force, which is one of the four fundamental forces of nature.',
+        notes: 'Electricity and magnetism are two related phenomena produced by the electromagnetic force. Together, they form the basis for electromagnetism, a key branch of physics.',
+        resources: []
+      },
     ],
   },
   {
@@ -374,7 +542,7 @@ Literary Devices:
 2.  Sound Devices:
     -   Alliteration: The repetition of the same consonant sounds at the beginning of words that are close together. (e.g., "Peter Piper picked a peck of pickled peppers.")
     -   Assonance: The repetition of vowel sounds within words. (e.g., "The rain in Spain falls mainly on the plain.")
-    -   Consonance: The repetition of consonant sounds within or at the end of words. (e.g., "Mike likes his new bike.")
+    -   Consonance: The repetition of consonant sounds within or at the end of a word. (e.g., "Mike likes his new bike.")
 
 3.  Narrative and Plot Devices:
     -   Foreshadowing: Hints or clues about what will happen later in the story.
@@ -391,7 +559,63 @@ Literary Devices:
     -   Antagonist: The character or force in conflict with the protagonist.
     -   Foil: A character who contrasts with the protagonist to highlight their traits.`,
          resources: []
-       }
+       },
+       {
+        id: 'grammar-and-punctuation',
+        title: 'Grammar and Punctuation',
+        overview: 'The rules governing the composition of clauses, phrases, and words in any given natural language.',
+        notes: 'Grammar is the set of structural rules governing the composition of clauses, phrases, and words in any given natural language. Punctuation is the use of spacing, conventional signs (called punctuation marks), and certain typographical devices as aids to the understanding and correct reading of written text.',
+        resources: []
+      },
+      {
+        id: 'essay-writing',
+        title: 'Essay Writing',
+        overview: 'Learn how to write a clear, concise, and well-structured essay.',
+        notes: 'An essay is, generally, a piece of writing that gives the author\'s own argument — but the definition is vague, overlapping with those of a letter, a paper, an article, a pamphlet, and a short story.',
+        resources: []
+      },
+      {
+        id: 'poetry-analysis',
+        title: 'Poetry Analysis',
+        overview: 'The process of investigating a poem\'s form, content, structural semiotics and history in an informed way.',
+        notes: 'Poetry analysis is the process of reviewing a poem\'s content and structure to understand its meaning and the poet\'s message. This can involve examining the poem\'s language, rhyme scheme, rhythm, and figurative language.',
+        resources: []
+      },
+      {
+        id: 'to-kill-a-mockingbird',
+        title: 'To Kill a Mockingbird by Harper Lee',
+        overview: 'A novel by Harper Lee published in 1960. Instantly successful, it is widely read in high schools and middle schools in the United States.',
+        notes: 'To Kill a Mockingbird is a novel by Harper Lee that was published in 1960. It tells the story of the narrator\'s childhood in a small Southern town and the moral and ethical lessons she learns from her father, a lawyer who defends a black man accused of raping a white woman.',
+        resources: []
+      },
+      {
+        id: 'the-great-gatsby',
+        title: 'The Great Gatsby by F. Scott Fitzgerald',
+        overview: 'A 1925 novel by American writer F. Scott Fitzgerald. Set in the Jazz Age on Long Island, the novel depicts narrator Nick Carraway\'s interactions with mysterious millionaire Jay Gatsby and Gatsby\'s obsession to reunite with his former love, Daisy Buchanan.',
+        notes: 'The Great Gatsby is a 1925 novel by American writer F. Scott Fitzgerald. It is a story of the American dream, the Jazz Age, and the destructive power of love and obsession.',
+        resources: []
+      },
+      {
+        id: '1984-by-george-orwell',
+        title: '1984 by George Orwell',
+        overview: 'A dystopian social science fiction novel and cautionary tale by English writer George Orwell.',
+        notes: '1984 is a dystopian novel by George Orwell published in 1949. The novel is set in Airstrip One, a province of the superstate Oceania in a world of perpetual war, omnipresent government surveillance, and public manipulation.',
+        resources: []
+      },
+      {
+        id: 'the-catcher-in-the-rye',
+        title: 'The Catcher in the Rye by J.D. Salinger',
+        overview: 'A novel by J. D. Salinger, partially published in serial form in 1945–1946 and as a novel in 1951.',
+        notes: 'The Catcher in the Rye is a novel by J. D. Salinger that was published in 1951. It is a story about a cynical teenage boy named Holden Caulfield who has been expelled from a prestigious prep school and is trying to find his place in the world.',
+        resources: []
+      },
+      {
+        id: 'lord-of-the-flies',
+        title: 'Lord of the Flies by William Golding',
+        overview: 'A 1954 novel by Nobel Prize-winning British author William Golding.',
+        notes: 'Lord of the Flies is a 1dystopian novel by William Golding that was published in 1954. It is a story about a group of British schoolboys who are stranded on a deserted island and their disastrous attempt to govern themselves.',
+        resources: []
+      }
     ]
   },
 ];
