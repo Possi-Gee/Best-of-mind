@@ -69,7 +69,7 @@ export default function HomePage() {
           </p>
         </div>
         <Avatar className="bg-muted">
-            <AvatarImage src={user.avatar || ''} alt={user.name} />
+            <AvatarImage src={user.avatar || undefined} alt={user.name} />
             <AvatarFallback>{user.initials}</AvatarFallback>
         </Avatar>
       </header>

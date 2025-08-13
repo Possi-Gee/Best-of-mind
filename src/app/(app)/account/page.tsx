@@ -45,7 +45,7 @@ export default function AccountPage() {
       <Card className="mb-6">
         <CardContent className="p-6 flex items-center gap-4">
             <Avatar className="h-16 w-16 bg-muted">
-                <AvatarImage src={user.avatar || ''} alt={user.name} />
+                <AvatarImage src={user.avatar || undefined} alt={user.name} />
                 <AvatarFallback>{user.initials}</AvatarFallback>
             </Avatar>
             <div className="flex-grow">

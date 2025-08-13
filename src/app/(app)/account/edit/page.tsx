@@ -77,7 +77,7 @@ export default function EditProfilePage() {
         <CardContent className="space-y-6">
             <div className="flex flex-col items-center gap-4">
                 <Avatar className="h-24 w-24">
-                    <AvatarImage src={sampleAvatars[avatarIndex] || ''} alt={name} />
+                    <AvatarImage src={sampleAvatars[avatarIndex] || undefined} alt={name} />
                     <AvatarFallback>
                         {name.split(' ').map(n => n[0]).join('')}
                     </AvatarFallback>
