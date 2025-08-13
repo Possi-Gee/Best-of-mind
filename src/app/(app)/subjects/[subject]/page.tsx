@@ -5,6 +5,7 @@ import { notFound, useParams } from 'next/navigation';
 import { getSubjectById, type Topic } from '@/lib/subjects';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Avatar } from '@/components/ui/avatar';
 import { ChevronRight, ArrowLeft, Bot, User, Loader2, Send, Sparkles } from 'lucide-react';
 import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
