@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { BrainCircuit, Drain } from 'lucide-react';
+import { BrainCircuit, KeyRound } from 'lucide-react';
 
 export default function OnboardingPage() {
   const [showSplash, setShowSplash] = useState(true);
@@ -34,7 +34,7 @@ export default function OnboardingPage() {
         </div>
       
         <div className="my-8">
-          <Drain className="h-48 w-48 text-primary" />
+          <KeyRound className="h-48 w-48 text-primary" />
         </div>
 
         <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">

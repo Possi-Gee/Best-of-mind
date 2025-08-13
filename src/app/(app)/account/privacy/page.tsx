@@ -1,9 +1,18 @@
+"use client";
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function PrivacyPolicyPage() {
+  const [lastUpdated, setLastUpdated] = useState('');
+
+  useEffect(() => {
+    setLastUpdated(new Date().toLocaleDateString());
+  }, []);
+
   return (
     <div className="p-4 sm:p-6">
       <header className="mb-6 flex items-center gap-4">
@@ -15,7 +24,7 @@ export default function PrivacyPolicyPage() {
         </Button>
         <div>
           <h1 className="font-headline text-3xl font-bold text-foreground">Privacy Policy</h1>
-          <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString()}</p>
+          <p className="text-muted-foreground">Last updated: {lastUpdated}</p>
         </div>
       </header>
       
