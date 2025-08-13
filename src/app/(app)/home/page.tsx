@@ -14,6 +14,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { subjects } from '@/lib/subjects';
 
 const quickAccessItems = [
   {
@@ -25,7 +26,7 @@ const quickAccessItems = [
   {
     title: 'Quiz',
     icon: BrainCircuit,
-    href: '/quiz/1',
+    href: '/quiz/world-war-2?subject=social-studies',
     color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400',
   },
   {
@@ -43,10 +44,14 @@ const quickAccessItems = [
 ];
 
 const recentTopics = [
-  { title: 'Algebra 1 Basics', subject: 'Math' },
-  { title: 'World War II Overview', subject: 'Social Studies' },
-  { title: 'Intro to Photosynthesis', subject: 'Science' },
-];
+  { subjectId: 'math', topicId: 'algebra-1' },
+  { subjectId: 'social-studies', topicId: 'world-war-2' },
+  { subjectId: 'science', topicId: 'photosynthesis' },
+].map(({ subjectId, topicId }) => {
+  const subject = subjects.find(s => s.id === subjectId);
+  const topic = subject?.topics.find(t => t.id === topicId);
+  return { subject, topic };
+});
 
 export default function HomePage() {
   return (
@@ -88,17 +93,20 @@ export default function HomePage() {
           </CardHeader>
           <CardContent>
             <ul className="space-y-4">
-              {recentTopics.map((topic, index) => (
-                <li key={index} className="flex items-center justify-between">
-                  <div>
-                    <p className="font-semibold text-foreground">{topic.title}</p>
-                    <p className="text-sm text-muted-foreground">{topic.subject}</p>
-                  </div>
-                  <Button variant="ghost" size="icon" asChild>
-                    <Link href="#"><ChevronRight className="h-5 w-5"/></Link>
-                  </Button>
-                </li>
-              ))}
+              {recentTopics.map(({ subject, topic }, index) => {
+                if (!subject || !topic) return null;
+                return (
+                  <li key={index} className="flex items-center justify-between">
+                    <div>
+                      <p className="font-semibold text-foreground">{topic.title}</p>
+                      <p className="text-sm text-muted-foreground">{subject.name}</p>
+                    </div>
+                    <Button variant="ghost" size="icon" asChild>
+                      <Link href={`/quiz/${topic.id}?subject=${subject.id}`}><ChevronRight className="h-5 w-5"/></Link>
+                    </Button>
+                  </li>
+                );
+              })}
             </ul>
           </CardContent>
         </Card>
