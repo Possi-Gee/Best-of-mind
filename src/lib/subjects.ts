@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Landmark, Sigma, FlaskConical, Feather } from "lucide-react";
+import { Landmark, Sigma, FlaskConical, Feather, BrainCircuit, Atom, Calculator, Code } from "lucide-react";
 
 export interface Topic {
   id: string;
@@ -27,8 +27,8 @@ export const subjects: Subject[] = [
     id: "social-studies",
     name: "Social Studies",
     icon: Landmark,
-    description: "Uncover the story of human civilization.",
-    colorClass: 'bg-blue-600',
+    description: "Journey through time and across cultures.",
+    colorClass: 'from-blue-500 to-blue-700',
     topics: [
       { 
         id: "world-war-2", 
@@ -161,9 +161,9 @@ End of the Cold War:
   {
     id: "math",
     name: "Math",
-    icon: Sigma,
-    description: "Explore the language of the universe.",
-    colorClass: 'bg-red-600',
+    icon: Calculator,
+    description: "Unlock the secrets of numbers and logic.",
+    colorClass: 'from-red-500 to-red-700',
     topics: [
       { 
         id: "algebra-1", 
@@ -328,9 +328,9 @@ End of the Cold War:
   {
     id: "science",
     name: "Science",
-    icon: FlaskConical,
-    description: "Decode the laws of the natural world.",
-    colorClass: 'bg-green-600',
+    icon: Atom,
+    description: "Explore the laws of the universe.",
+    colorClass: 'from-green-500 to-green-700',
     topics: [
       { 
         id: "photosynthesis", 
@@ -482,7 +482,7 @@ Anaerobic Respiration (Fermentation):
     name: "English",
     icon: Feather,
     description: "Master the art of language and story.",
-    colorClass: 'bg-amber-600',
+    colorClass: 'from-amber-500 to-amber-700',
     topics: [
        { 
         id: "shakespeare", 
