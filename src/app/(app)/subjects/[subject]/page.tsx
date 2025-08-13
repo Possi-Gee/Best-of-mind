@@ -1,16 +1,62 @@
+"use client"
+
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSubjectById } from '@/lib/subjects';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { getSubjectById, type Topic } from '@/lib/subjects';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ChevronRight, ArrowLeft } from 'lucide-react';
+import { ChevronRight, ArrowLeft, Bot, User, Loader2, Send, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { explainTopic, type ExplainTopicInput } from '@/ai/flows/explain-topic-flow';
+
+interface ChatMessage {
+    role: 'user' | 'assistant';
+    content: string;
+}
 
 export default function SubjectDetailsPage({ params }: { params: { subject: string } }) {
   const subject = getSubjectById(params.subject);
 
+  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [userInput, setUserInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
   if (!subject) {
     notFound();
   }
+  
+  const handleTopicSelect = (topic: Topic) => {
+    setSelectedTopic(topic);
+    setMessages([]);
+    setUserInput('');
+  }
+
+  const handleSendMessage = async () => {
+    if (!userInput.trim() || !selectedTopic) return;
+    
+    const newMessages: ChatMessage[] = [...messages, { role: 'user', content: userInput }];
+    setMessages(newMessages);
+    const question = userInput;
+    setUserInput('');
+    setIsLoading(true);
+
+    try {
+        const input: ExplainTopicInput = {
+            topicTitle: selectedTopic.title,
+            notes: selectedTopic.notes,
+            question: question
+        };
+        const result = await explainTopic(input);
+        setMessages([...newMessages, { role: 'assistant', content: result.explanation }]);
+    } catch (error) {
+        console.error("Error fetching explanation:", error);
+        setMessages([...newMessages, { role: 'assistant', content: "Sorry, I encountered an error. Please try again." }]);
+    } finally {
+        setIsLoading(false);
+    }
+  };
 
   return (
     <div className="p-4 sm:p-6">
@@ -30,28 +76,92 @@ export default function SubjectDetailsPage({ params }: { params: { subject: stri
         </div>
       </header>
       
-      <Card>
-        <CardHeader>
-            <CardTitle className="font-headline">Topics</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <ul className="space-y-2">
-                {subject.topics.map(topic => (
-                    <li key={topic.id}>
-                        <Link href={`/quiz/${topic.id}?subject=${subject.id}`} className="block p-4 rounded-lg hover:bg-muted/50 transition-colors">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="font-semibold text-foreground">{topic.title}</p>
-                                    <p className="text-sm text-muted-foreground line-clamp-1">{topic.overview}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Topics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-2">
+                        {subject.topics.map(topic => (
+                            <li key={topic.id}>
+                                <div className="block p-4 rounded-lg hover:bg-muted/50 transition-colors">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <p className="font-semibold text-foreground">{topic.title}</p>
+                                            <p className="text-sm text-muted-foreground line-clamp-1">{topic.overview}</p>
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <Button size="sm" variant="ghost" onClick={() => handleTopicSelect(topic)}>
+                                                <Bot className="mr-2 h-4 w-4" /> Tutor
+                                            </Button>
+                                            <Button size="sm" asChild>
+                                                <Link href={`/quiz/${topic.id}?subject=${subject.id}`}>
+                                                    Quiz <ChevronRight className="h-4 w-4 ml-2" />
+                                                </Link>
+                                            </Button>
+                                        </div>
+                                    </div>
                                 </div>
-                                <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+            </Card>
+        </div>
+        
+        <div>
+            <Card className="h-full flex flex-col">
+                <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2"><Bot /> AI Tutor</CardTitle>
+                    <CardDescription>
+                        {selectedTopic ? `Ask anything about "${selectedTopic.title}"` : 'Select a topic to start chatting with the AI Tutor.'}
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow overflow-y-auto p-4 space-y-4">
+                    {messages.length === 0 && (
+                        <div className="text-center text-muted-foreground h-full flex flex-col justify-center items-center">
+                            <Sparkles className="h-10 w-10 mb-2" />
+                            <p>I'm here to help you understand!</p>
+                            <p className="text-sm">e.g., "What was the main cause of WWII?"</p>
+                        </div>
+                    )}
+                    {messages.map((msg, index) => (
+                        <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                            {msg.role === 'assistant' && <Avatar className="bg-primary text-primary-foreground"><Bot className="h-5 w-5 m-auto" /></Avatar>}
+                            <div className={`rounded-lg p-3 max-w-[80%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
                             </div>
-                        </Link>
-                    </li>
-                ))}
-            </ul>
-        </CardContent>
-      </Card>
+                             {msg.role === 'user' && <Avatar className="bg-muted"><User className="h-5 w-5 m-auto" /></Avatar>}
+                        </div>
+                    ))}
+                    {isLoading && (
+                         <div className="flex items-start gap-3">
+                            <Avatar className="bg-primary text-primary-foreground"><Bot className="h-5 w-5 m-auto" /></Avatar>
+                            <div className="rounded-lg p-3 bg-muted flex items-center">
+                                <Loader2 className="h-5 w-5 animate-spin"/>
+                            </div>
+                        </div>
+                    )}
+                </CardContent>
+                <CardFooter>
+                    <div className="flex w-full items-center gap-2">
+                        <Input 
+                            value={userInput}
+                            onChange={(e) => setUserInput(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                            placeholder="Type your question..."
+                            disabled={!selectedTopic || isLoading}
+                        />
+                        <Button onClick={handleSendMessage} disabled={!selectedTopic || isLoading || !userInput.trim()}>
+                            <Send className="h-4 w-4"/>
+                        </Button>
+                    </div>
+                </CardFooter>
+            </Card>
+        </div>
+      </div>
     </div>
   );
 }
