@@ -3,21 +3,21 @@
  * @fileOverview A flow for generating quizzes.
  *
  * - generateQuiz - A function that generates a quiz for a given topic.
- * - QuizQuestionSchema - The schema for a single quiz question.
- * - QuizSchema - The schema for a full quiz.
+ * - QuizQuestion - The type for a single quiz question.
+ * - Quiz - The type for a full quiz.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
 
-export const QuizQuestionSchema = z.object({
+const QuizQuestionSchema = z.object({
   question: z.string().describe('The quiz question.'),
   options: z.array(z.string()).describe('An array of 4 multiple-choice options.'),
   answer: z.string().describe('The correct answer from the options.'),
 });
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 
-export const QuizSchema = z.object({
+const QuizSchema = z.object({
   questions: z.array(QuizQuestionSchema).length(5).describe('An array of 5 quiz questions.'),
 });
 export type Quiz = z.infer<typeof QuizSchema>;
