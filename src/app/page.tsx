@@ -2,9 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, Drain } from 'lucide-react';
 
 export default function OnboardingPage() {
   const [showSplash, setShowSplash] = useState(true);
@@ -35,15 +34,7 @@ export default function OnboardingPage() {
         </div>
       
         <div className="my-8">
-          <Image
-            src="https://placehold.co/400x300.png"
-            alt="Students learning"
-            width={400}
-            height={300}
-            className="rounded-xl shadow-lg"
-            data-ai-hint="students learning illustration"
-            priority
-          />
+          <Drain className="h-48 w-48 text-primary" />
         </div>
 
         <h1 className="font-headline text-3xl md:text-4xl font-bold text-foreground">
