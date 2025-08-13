@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from 'next/link';
@@ -25,14 +26,17 @@ export default function SubjectDetailsPage() {
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<null | HTMLDivElement>(null);
+  const scrollContainerRef = useRef<null | HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = scrollContainerRef.current.scrollHeight;
+    }
   }
 
   useEffect(() => {
     scrollToBottom()
-  }, [messages]);
+  }, [messages, isLoading]);
 
 
   const subjectNotes = useMemo(() => {
@@ -120,14 +124,14 @@ export default function SubjectDetailsPage() {
         </div>
         
         <div>
-            <Card className="h-full flex flex-col">
+            <Card className="h-[70vh] flex flex-col">
                 <CardHeader>
                     <CardTitle className="font-headline flex items-center gap-2"><Bot /> AI Tutor</CardTitle>
                     <CardDescription>
                         Ask anything about {subject.name}
                     </CardDescription>
                 </CardHeader>
-                <CardContent className="flex-grow overflow-y-auto p-4 space-y-4">
+                <CardContent ref={scrollContainerRef} className="flex-grow overflow-y-auto p-4 space-y-4">
                     {messages.length === 0 && (
                         <div className="text-center text-muted-foreground h-full flex flex-col justify-center items-center">
                             <Sparkles className="h-10 w-10 mb-2" />
