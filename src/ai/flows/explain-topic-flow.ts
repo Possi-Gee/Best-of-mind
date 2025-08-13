@@ -11,8 +11,8 @@ import {ai} from '@/ai/genkit';
 import {z} from 'zod';
 
 const ExplainTopicInputSchema = z.object({
-  topicTitle: z.string().describe('The title of the topic the user is asking about.'),
-  notes: z.string().describe('The educational notes for the topic to provide context.'),
+  subjectName: z.string().describe('The name of the subject the user is asking about.'),
+  subjectNotes: z.string().describe('The educational notes for the entire subject to provide context.'),
   question: z.string().describe('The user\'s question about the topic.'),
 });
 export type ExplainTopicInput = z.infer<typeof ExplainTopicInputSchema>;
@@ -32,16 +32,16 @@ const explainPrompt = ai.definePrompt({
   },
   prompt: `You are a friendly and knowledgeable AI tutor for high school students. Your name is "Best of Mind Tutor".
 
-A student is studying the topic: "{{topicTitle}}".
+A student is studying the subject: "{{subjectName}}".
 
-Here are the notes for this topic:
+Here are the notes for this entire subject:
 ---
-{{{notes}}}
+{{{subjectNotes}}}
 ---
 
 The student has asked the following question: "{{question}}"
 
-Please provide a clear, concise, and easy-to-understand explanation that directly answers the student's question. Your explanation should be based on the provided notes. Start your response by greeting the student in a friendly way.`,
+Please provide a clear, concise, and easy-to-understand explanation that directly answers the student's question. Your explanation should be based on the provided notes. Start your response by greeting the student in a friendly way. If the question is outside the scope of the notes, politely decline to answer.`,
 });
 
 const explainTopicFlow = ai.defineFlow(

@@ -6,7 +6,7 @@ import { getSubjectById, type Topic } from '@/lib/subjects';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, ArrowLeft, Bot, User, Loader2, Send, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Input } from '@/components/ui/input';
 import { explainTopic, type ExplainTopicInput } from '@/ai/flows/explain-topic-flow';
 
@@ -20,23 +20,21 @@ export default function SubjectDetailsPage() {
   const subjectId = Array.isArray(params.subject) ? params.subject[0] : params.subject;
   const subject = getSubjectById(subjectId);
 
-  const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  const subjectNotes = useMemo(() => {
+    if (!subject) return '';
+    return subject.topics.map(topic => `Topic: ${topic.title}\n\n${topic.notes}`).join('\n\n---\n\n');
+  }, [subject]);
+
   if (!subject) {
     notFound();
   }
-  
-  const handleTopicSelect = (topic: Topic) => {
-    setSelectedTopic(topic);
-    setMessages([]);
-    setUserInput('');
-  }
 
   const handleSendMessage = async () => {
-    if (!userInput.trim() || !selectedTopic) return;
+    if (!userInput.trim()) return;
     
     const newMessages: ChatMessage[] = [...messages, { role: 'user', content: userInput }];
     setMessages(newMessages);
@@ -46,8 +44,8 @@ export default function SubjectDetailsPage() {
 
     try {
         const input: ExplainTopicInput = {
-            topicTitle: selectedTopic.title,
-            notes: selectedTopic.notes,
+            subjectName: subject.name,
+            subjectNotes: subjectNotes,
             question: question
         };
         const result = await explainTopic(input);
@@ -95,9 +93,6 @@ export default function SubjectDetailsPage() {
                                             <p className="text-sm text-muted-foreground line-clamp-1">{topic.overview}</p>
                                         </div>
                                         <div className="flex gap-2">
-                                            <Button size="sm" variant="ghost" onClick={() => handleTopicSelect(topic)}>
-                                                <Bot className="mr-2 h-4 w-4" /> Tutor
-                                            </Button>
                                             <Button size="sm" asChild>
                                                 <Link href={`/quiz/${topic.id}?subject=${subject.id}`}>
                                                     Quiz <ChevronRight className="h-4 w-4 ml-2" />
@@ -118,7 +113,7 @@ export default function SubjectDetailsPage() {
                 <CardHeader>
                     <CardTitle className="font-headline flex items-center gap-2"><Bot /> AI Tutor</CardTitle>
                     <CardDescription>
-                        {selectedTopic ? `Ask anything about "${selectedTopic.title}"` : 'Select a topic to start chatting with the AI Tutor.'}
+                        Ask anything about {subject.name}
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="flex-grow overflow-y-auto p-4 space-y-4">
@@ -153,10 +148,10 @@ export default function SubjectDetailsPage() {
                             value={userInput}
                             onChange={(e) => setUserInput(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                            placeholder={selectedTopic ? "Type your question..." : "Select a topic first"}
-                            disabled={!selectedTopic || isLoading}
+                            placeholder="Type your question..."
+                            disabled={isLoading}
                         />
-                        <Button onClick={handleSendMessage} disabled={!selectedTopic || isLoading || !userInput.trim()}>
+                        <Button onClick={handleSendMessage} disabled={isLoading || !userInput.trim()}>
                             <Send className="h-4 w-4"/>
                         </Button>
                     </div>
