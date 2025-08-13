@@ -12,8 +12,9 @@ import {
   NotebookText,
   BookMarked,
   ChevronRight,
+  User,
 } from 'lucide-react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { subjects } from '@/lib/subjects';
 
 const quickAccessItems = [
@@ -65,9 +66,9 @@ export default function HomePage() {
             Let&apos;s continue your learning adventure.
           </p>
         </div>
-        <Avatar>
-          <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="student portrait"/>
-          <AvatarFallback>A</AvatarFallback>
+        <Avatar className="bg-muted">
+            <User className="h-6 w-6 text-muted-foreground"/>
+            <AvatarFallback>A</AvatarFallback>
         </Avatar>
       </header>
 

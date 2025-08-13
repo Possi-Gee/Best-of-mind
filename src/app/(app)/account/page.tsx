@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut } from 'lucide-react';
+import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut, User } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 interface AccountListItem {
@@ -41,8 +41,8 @@ export default function AccountPage() {
       
       <Card className="mb-6">
         <CardContent className="p-6 flex items-center gap-4">
-            <Avatar className="h-16 w-16">
-                <AvatarImage src="https://placehold.co/100x100.png" alt="User avatar" data-ai-hint="student portrait" />
+            <Avatar className="h-16 w-16 bg-muted">
+                <User className="h-8 w-8 text-muted-foreground" />
                 <AvatarFallback>A</AvatarFallback>
             </Avatar>
             <div>

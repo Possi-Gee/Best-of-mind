@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowLeft, BrainCircuit } from 'lucide-react';
@@ -28,14 +27,9 @@ export default function AboutUsPage() {
             <h2 className="font-headline text-2xl font-bold text-primary">Best of Mind</h2>
             <p className="text-muted-foreground mt-2">Version 1.0.0</p>
             
-            <Image
-                src="https://placehold.co/400x200.png"
-                alt="Happy students"
-                width={400}
-                height={200}
-                className="rounded-lg my-6 shadow-md"
-                data-ai-hint="happy students learning"
-            />
+            <div className="my-6 flex items-center justify-center">
+              <BrainCircuit className="h-48 w-48 text-primary/20" />
+            </div>
             
             <div className="prose dark:prose-invert max-w-none">
                 <p>Best of Mind is a modern, minimalistic mobile learning app designed for high school students. Our goal is to provide a personalized and engaging platform to help students excel in their studies.</p>
