@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut, User } from 'lucide-react';
+import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut, User, Pencil } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { user } from '@/lib/user';
+import { Button } from '@/components/ui/button';
 
 interface AccountListItem {
   icon: LucideIcon;
@@ -46,10 +47,16 @@ export default function AccountPage() {
                 <User className="h-8 w-8 text-muted-foreground" />
                 <AvatarFallback>{user.initials}</AvatarFallback>
             </Avatar>
-            <div>
+            <div className="flex-grow">
                 <p className="text-lg font-bold text-foreground">{user.name}</p>
                 <p className="text-muted-foreground">{user.email}</p>
             </div>
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/account/edit">
+                    <Pencil className="h-5 w-5" />
+                    <span className="sr-only">Edit Profile</span>
+                </Link>
+            </Button>
         </CardContent>
       </Card>
 
