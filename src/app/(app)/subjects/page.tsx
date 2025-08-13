@@ -12,13 +12,13 @@ export default function SubjectsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {subjects.map((subject) => (
           <Link href={`/subjects/${subject.id}`} key={subject.id}>
-            <Card className={`text-white shadow-lg hover:scale-105 transition-transform duration-300 bg-gradient-to-br ${subject.colorClass}`}>
+            <Card className={`shadow-lg hover:scale-105 transition-transform duration-300 bg-gradient-to-br ${subject.colorClass}`}>
               <CardHeader>
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-4 text-yellow-300">
                   <subject.icon className="h-10 w-10" />
                   <div>
                     <CardTitle className="font-headline text-2xl">{subject.name}</CardTitle>
-                    <CardDescription className="text-white/90">{subject.description}</CardDescription>
+                    <CardDescription className="text-yellow-300/90">{subject.description}</CardDescription>
                   </div>
                 </div>
               </CardHeader>
