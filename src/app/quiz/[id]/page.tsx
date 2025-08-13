@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useSearchParams, useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
@@ -30,11 +30,12 @@ const quizQuestions = [
   }
 ];
 
-export default function QuizPage({ params }: { params: { id: string } }) {
+export default function QuizPage() {
     const searchParams = useSearchParams();
+    const params = useParams();
     const subjectId = searchParams.get('subject') || '';
     const subject = getSubjectById(subjectId);
-    const topic = getTopicById(subjectId, params.id);
+    const topic = getTopicById(subjectId, params.id as string);
     const router = useRouter();
 
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
