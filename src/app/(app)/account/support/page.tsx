@@ -45,7 +45,7 @@ export default function SupportPage() {
             <p className="text-muted-foreground">If you can't find the answer you're looking for, please reach out to us.</p>
             <div className="mt-4">
                 <p><strong>Email:</strong> support@bestofmind.app</p>
-                <p><strong>Phone:</strong> 1-800-555-0199</p>
+                <p><strong>Phone:</strong> 0204212486</p>
             </div>
         </CardContent>
       </Card>
