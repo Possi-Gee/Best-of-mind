@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState } from 'react';
@@ -104,7 +105,7 @@ export default function Calculator() {
     return (
         <Card className="w-full max-w-xs shadow-2xl shadow-primary/10">
             <CardContent className="p-4">
-                <div className="mb-4 h-16 rounded-lg bg-muted p-4 text-right text-3xl font-mono text-foreground break-all">
+                <div className="mb-4 flex h-24 items-end justify-end rounded-lg bg-muted p-4 text-4xl font-mono text-foreground break-all">
                     {display}
                 </div>
                 <div className="grid grid-cols-4 gap-2">
