@@ -30,7 +30,6 @@ export default function OnboardingPage() {
       <main className="flex w-full flex-1 flex-col items-center justify-center p-4 text-center animate-in fade-in duration-500">
         <div className="absolute top-8 left-8 flex items-center gap-2">
             <BrainCircuit className="h-8 w-8 text-primary" />
-            <span className="text-xl font-headline font-bold text-primary">Best of Mind</span>
         </div>
       
         <div className="my-8">

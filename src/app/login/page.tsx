@@ -13,7 +13,6 @@ export default function LoginPage() {
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="absolute top-8 left-8 flex items-center gap-2">
         <BrainCircuit className="h-8 w-8 text-primary" />
-        <span className="text-xl font-headline font-bold text-primary">Best of Mind</span>
       </div>
       <Card className="w-full max-w-sm shadow-2xl shadow-primary/10">
         <CardHeader className="text-center">
