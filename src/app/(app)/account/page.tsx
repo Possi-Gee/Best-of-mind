@@ -13,12 +13,12 @@ interface AccountListItem {
 }
 
 const accountListItems: AccountListItem[] = [
-    { icon: Download, label: 'Downloads', href: '#' },
-    { icon: Bell, label: 'Notifications', href: '#' },
-    { icon: ShieldCheck, label: 'Privacy Policy', href: '#' },
-    { icon: HelpCircle, label: 'Help & Support', href: '#' },
-    { icon: Info, label: 'About Us', href: '#' },
-    { icon: Trash2, label: 'Delete Account', href: '#', isDestructive: true },
+    { icon: Download, label: 'Downloads', href: '/account/downloads' },
+    { icon: Bell, label: 'Notifications', href: '/account/notifications' },
+    { icon: ShieldCheck, label: 'Privacy Policy', href: '/account/privacy' },
+    { icon: HelpCircle, label: 'Help & Support', href: '/account/support' },
+    { icon: Info, label: 'About Us', href: '/account/about' },
+    { icon: Trash2, label: 'Delete Account', href: '/account/delete', isDestructive: true },
     { icon: LogOut, label: 'Logout', href: '/login' },
 ];
 
