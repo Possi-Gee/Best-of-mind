@@ -15,7 +15,7 @@ export default function SubjectsPage() {
             <Card className="shadow-lg hover:scale-105 transition-transform duration-300 bg-card">
               <CardHeader>
                 <div className={`flex items-center gap-4 text-foreground`}>
-                  <div className={`p-3 rounded-xl bg-gradient-to-br ${subject.colorClass} text-white`}>
+                  <div className={`p-3 rounded-xl bg-gradient-to-br ${subject.colorClass} text-foreground`}>
                     <subject.icon className="h-10 w-10" />
                   </div>
                   <div>
