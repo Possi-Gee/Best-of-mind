@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import {
   Card,
@@ -14,7 +15,7 @@ import {
   ChevronRight,
   User,
 } from 'lucide-react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subjects } from '@/lib/subjects';
 import { user } from '@/lib/user';
 
@@ -68,7 +69,7 @@ export default function HomePage() {
           </p>
         </div>
         <Avatar className="bg-muted">
-            <User className="h-6 w-6 text-muted-foreground"/>
+            <AvatarImage src={user.avatar || ''} alt={user.name} />
             <AvatarFallback>{user.initials}</AvatarFallback>
         </Avatar>
       </header>

@@ -8,20 +8,36 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, User, Camera } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { user } from '@/lib/user';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+const sampleAvatars = [
+  null, // For initials
+  'https://placehold.co/128x128/E183B3/441829.png',
+  'https://placehold.co/128x128/C92A78/F9E4E9.png',
+  'https://placehold.co/128x128/F9E4E9/441829.png',
+];
 
 export default function EditProfilePage() {
   const router = useRouter();
   const { toast } = useToast();
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
+  const [avatarIndex, setAvatarIndex] = useState(0);
 
   const handleSave = () => {
     // In a real app, you'd call an API to update the user data.
     // For this prototype, we'll just show a success message.
-    console.log("Saving user data:", { name, email });
+    console.log("Saving user data:", { name, email, avatar: sampleAvatars[avatarIndex] });
+
+    // Here we would update the user object, but for now we just log it.
+    // In a real app:
+    // user.name = name;
+    // user.email = email;
+    // user.avatar = sampleAvatars[avatarIndex];
+
 
     toast({
       title: "Profile Updated",
@@ -30,6 +46,10 @@ export default function EditProfilePage() {
 
     // Navigate back to the account page
     router.push('/account');
+  };
+
+  const handleChangePhoto = () => {
+    setAvatarIndex((prevIndex) => (prevIndex + 1) % sampleAvatars.length);
   };
 
   return (
@@ -54,7 +74,20 @@ export default function EditProfilePage() {
             Make changes to your profile here. Click save when you're done.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4">
+        <CardContent className="space-y-6">
+            <div className="flex flex-col items-center gap-4">
+                <Avatar className="h-24 w-24">
+                    <AvatarImage src={sampleAvatars[avatarIndex] || ''} alt={name} />
+                    <AvatarFallback>
+                        {name.split(' ').map(n => n[0]).join('')}
+                    </AvatarFallback>
+                </Avatar>
+                <Button variant="outline" onClick={handleChangePhoto}>
+                    <Camera className="mr-2 h-4 w-4" />
+                    Change Photo
+                </Button>
+            </div>
+
           <div className="space-y-2">
             <Label htmlFor="name">Full Name</Label>
             <Input id="name" value={name} onChange={(e) => setName(e.target.value)} />

@@ -1,5 +1,6 @@
+
 import Link from 'next/link';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ChevronRight, Download, Bell, ShieldCheck, HelpCircle, Info, Trash2, LogOut, User, Pencil } from 'lucide-react';
@@ -44,7 +45,7 @@ export default function AccountPage() {
       <Card className="mb-6">
         <CardContent className="p-6 flex items-center gap-4">
             <Avatar className="h-16 w-16 bg-muted">
-                <User className="h-8 w-8 text-muted-foreground" />
+                <AvatarImage src={user.avatar || ''} alt={user.name} />
                 <AvatarFallback>{user.initials}</AvatarFallback>
             </Avatar>
             <div className="flex-grow">
