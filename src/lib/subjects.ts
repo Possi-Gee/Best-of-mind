@@ -28,7 +28,7 @@ export const subjects: Subject[] = [
     name: "Social Studies",
     icon: Landmark,
     description: "Explore history, geography, and civics.",
-    colorClass: 'from-blue-500 to-indigo-600',
+    colorClass: 'bg-blue-600',
     topics: [
       { 
         id: "world-war-2", 
@@ -163,7 +163,7 @@ End of the Cold War:
     name: "Math",
     icon: Sigma,
     description: "Master algebra, geometry, and calculus.",
-    colorClass: 'from-red-500 to-orange-600',
+    colorClass: 'bg-red-600',
     topics: [
       { 
         id: "algebra-1", 
@@ -330,7 +330,7 @@ End of the Cold War:
     name: "Science",
     icon: FlaskConical,
     description: "Discover biology, chemistry, and physics.",
-    colorClass: 'from-green-500 to-teal-600',
+    colorClass: 'bg-green-600',
     topics: [
       { 
         id: "photosynthesis", 
@@ -482,7 +482,7 @@ Anaerobic Respiration (Fermentation):
     name: "English",
     icon: Milestone,
     description: "Enhance reading, writing, and literature skills.",
-    colorClass: 'from-yellow-500 to-amber-600',
+    colorClass: 'bg-amber-600',
     topics: [
        { 
         id: "shakespeare", 
