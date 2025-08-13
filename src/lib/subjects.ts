@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Landmark, Sigma, FlaskConical, Milestone } from "lucide-react";
+import { Landmark, Sigma, FlaskConical, Feather } from "lucide-react";
 
 export interface Topic {
   id: string;
@@ -27,8 +27,8 @@ export const subjects: Subject[] = [
     id: "social-studies",
     name: "Social Studies",
     icon: Landmark,
-    description: "Explore history, geography, and civics.",
-    colorClass: 'bg-blue-600',
+    description: "Uncover the story of human civilization.",
+    colorClass: 'from-blue-600 to-blue-800',
     topics: [
       { 
         id: "world-war-2", 
@@ -91,7 +91,7 @@ The two superpowers avoided direct military conflict, instead supporting opposin
 The Arms Race & Space Race:
 - Arms Race: A competition for supremacy in nuclear warfare between the United States, the Soviet Union, and their respective allies during the Cold War.
 - Mutually Assured Destruction (MAD): A doctrine of military strategy and national security policy in which a full-scale use of nuclear weapons by two or more opposing sides would cause the complete annihilation of both the attacker and the defender.
-- Space Race: A 20th-century competition between two Cold War rivals, the Soviet Union (USSR) and the United States (US), for supremacy in spaceflight capability. It had its origins in the ballistic missile-based nuclear arms race between the two nations following World War II.
+- Space Race: A 20th-century competition between two Cold War rivals, the Soviet Union (US) and the United States (US), for supremacy in spaceflight capability. It had its origins in the ballistic missile-based nuclear arms race between the two nations following World War II.
 
 End of the Cold War:
 - DÃ©tente: A period of improved relations between the United States and the Soviet Union that began tentatively in 1971.
@@ -162,8 +162,8 @@ End of the Cold War:
     id: "math",
     name: "Math",
     icon: Sigma,
-    description: "Master algebra, geometry, and calculus.",
-    colorClass: 'bg-red-600',
+    description: "Explore the language of the universe.",
+    colorClass: 'from-red-600 to-red-800',
     topics: [
       { 
         id: "algebra-1", 
@@ -329,8 +329,8 @@ End of the Cold War:
     id: "science",
     name: "Science",
     icon: FlaskConical,
-    description: "Discover biology, chemistry, and physics.",
-    colorClass: 'bg-green-600',
+    description: "Decode the laws of the natural world.",
+    colorClass: 'from-green-600 to-green-800',
     topics: [
       { 
         id: "photosynthesis", 
@@ -480,9 +480,9 @@ Anaerobic Respiration (Fermentation):
   {
     id: "english",
     name: "English",
-    icon: Milestone,
-    description: "Enhance reading, writing, and literature skills.",
-    colorClass: 'bg-amber-600',
+    icon: Feather,
+    description: "Master the art of language and story.",
+    colorClass: 'from-amber-600 to-amber-800',
     topics: [
        { 
         id: "shakespeare", 
