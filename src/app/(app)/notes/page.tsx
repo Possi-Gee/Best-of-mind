@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -37,9 +37,32 @@ const initialNotes: Note[] = [
 ];
 
 export default function NotesPage() {
-  const [notes, setNotes] = useState<Note[]>(initialNotes);
+  const [notes, setNotes] = useState<Note[]>([]);
   const [currentNote, setCurrentNote] = useState<Partial<Note> | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  
+  useEffect(() => {
+    try {
+      const storedNotes = localStorage.getItem('notes');
+      if (storedNotes) {
+        setNotes(JSON.parse(storedNotes));
+      } else {
+        setNotes(initialNotes);
+      }
+    } catch (error) {
+      // If we're in an SSR environment, localStorage won't be available.
+      setNotes(initialNotes);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+        localStorage.setItem('notes', JSON.stringify(notes));
+    } catch (error) {
+        // LocalStorage is not available.
+    }
+  }, [notes]);
+
 
   const handleSaveNote = () => {
     if (!currentNote || !currentNote.title || !currentNote.subject || !currentNote.content) return;

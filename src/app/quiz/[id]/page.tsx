@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams, useRouter, useParams } from 'next/navigation';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -8,42 +8,57 @@ import { Button } from '@/components/ui/button';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { getTopicById, getSubjectById } from '@/lib/subjects';
-import { ArrowLeft, CheckCircle2, XCircle } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-
-const quizQuestions = [
-  {
-    question: "What is the powerhouse of the cell?",
-    options: ["Nucleus", "Ribosome", "Mitochondrion", "Chloroplast"],
-    answer: "Mitochondrion",
-  },
-  {
-    question: "What is the value of Pi (to 2 decimal places)?",
-    options: ["3.12", "3.14", "3.16", "3.18"],
-    answer: "3.14",
-  },
-  {
-    question: "Who wrote 'Hamlet'?",
-    options: ["Charles Dickens", "William Shakespeare", "Jane Austen", "Mark Twain"],
-    answer: "William Shakespeare",
-  }
-];
+import { generateQuiz, type QuizQuestion } from '@/ai/flows/quiz-flow';
 
 export default function QuizPage() {
     const searchParams = useSearchParams();
     const params = useParams();
-    const subjectId = searchParams.get('subject') || '';
-    const subject = getSubjectById(subjectId);
-    const topic = getTopicById(subjectId, params.id as string);
     const router = useRouter();
+
+    const [subjectId, setSubjectId] = useState<string | null>(null);
+    const [topicId, setTopicId] = useState<string | null>(null);
+
+    useEffect(() => {
+        const subjectIdParam = searchParams.get('subject');
+        const topicIdParam = params.id as string;
+        setSubjectId(subjectIdParam);
+        setTopicId(topicIdParam);
+    }, [searchParams, params]);
+
+
+    const subject = subjectId ? getSubjectById(subjectId) : null;
+    const topic = subjectId && topicId ? getTopicById(subjectId, topicId) : null;
+    
+    const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
 
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
     const [isCorrect, setIsCorrect] = useState<boolean | null>(null);
     const [score, setScore] = useState(0);
 
-    const progress = ((currentQuestionIndex) / quizQuestions.length) * 100;
+    const fetchQuiz = useCallback(async () => {
+        if (!topic) return;
+        setIsLoading(true);
+        try {
+            const quiz = await generateQuiz(topic.title);
+            setQuizQuestions(quiz.questions);
+        } catch (error) {
+            console.error("Failed to generate quiz", error);
+            // Handle error, maybe show a toast
+        } finally {
+            setIsLoading(false);
+        }
+    }, [topic]);
+
+    useEffect(() => {
+        fetchQuiz();
+    }, [fetchQuiz]);
+
+    const progress = quizQuestions.length > 0 ? ((currentQuestionIndex) / quizQuestions.length) * 100 : 0;
     const currentQuestion = quizQuestions[currentQuestionIndex];
 
     const handleCheckAnswer = () => {
@@ -61,9 +76,17 @@ export default function QuizPage() {
         if (currentQuestionIndex < quizQuestions.length - 1) {
             setCurrentQuestionIndex(prev => prev + 1);
         } else {
-            // End of quiz - maybe show a results page
+             setCurrentQuestionIndex(prev => prev + 1);
         }
     };
+    
+    const restartQuiz = () => {
+        setCurrentQuestionIndex(0);
+        setScore(0);
+        setSelectedAnswer(null);
+        setIsCorrect(null);
+        fetchQuiz();
+    }
     
     if (!topic || !subject) {
         return (
@@ -71,6 +94,16 @@ export default function QuizPage() {
                 <h1 className="text-2xl font-bold">Topic not found</h1>
                 <p className="text-muted-foreground">This quiz doesn't exist. Go back to find more topics.</p>
                 <Button asChild className="mt-4"><Link href="/subjects">Back to Subjects</Link></Button>
+            </div>
+        )
+    }
+
+    if (isLoading) {
+        return (
+            <div className="flex min-h-screen flex-col items-center justify-center p-4 text-center">
+                <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+                <h1 className="text-2xl font-bold font-headline">Generating Your Quiz...</h1>
+                <p className="text-muted-foreground">Please wait while we prepare some questions on {topic.title}.</p>
             </div>
         )
     }
@@ -88,7 +121,7 @@ export default function QuizPage() {
                     <p className="text-muted-foreground">Great job! Keep practicing to improve your score.</p>
                 </CardContent>
                 <CardFooter className="flex-col gap-2">
-                    <Button className="w-full" onClick={() => router.refresh()}>Try Again</Button>
+                    <Button className="w-full" onClick={restartQuiz}>Try Again</Button>
                     <Button variant="outline" className="w-full" asChild><Link href="/subjects">Back to Subjects</Link></Button>
                 </CardFooter>
             </Card>
