@@ -46,7 +46,7 @@ export default function QuizPage() {
         if (!topic) return;
         setIsLoading(true);
         try {
-            const quiz = await generateQuiz(topic.title);
+            const quiz = await generateQuiz(topic.title, topic.notes);
             setQuizQuestions(quiz.questions);
         } catch (error) {
             console.error("Failed to generate quiz", error);
@@ -57,8 +57,11 @@ export default function QuizPage() {
     }, [topic]);
 
     useEffect(() => {
-        fetchQuiz();
-    }, [fetchQuiz]);
+        // Fetch quiz only when the component mounts or topic changes, but not on restart
+        if (!quizStarted) {
+            fetchQuiz();
+        }
+    }, [fetchQuiz, quizStarted]);
 
     const progress = quizQuestions.length > 0 ? ((currentQuestionIndex) / quizQuestions.length) * 100 : 0;
     const currentQuestion = quizQuestions[currentQuestionIndex];
@@ -88,7 +91,7 @@ export default function QuizPage() {
         setSelectedAnswer(null);
         setIsCorrect(null);
         setQuizStarted(false);
-        fetchQuiz();
+        // This will trigger the fetchQuiz effect
     }
     
     if (!topic || !subject) {
@@ -101,7 +104,7 @@ export default function QuizPage() {
         )
     }
 
-    if (isLoading) {
+    if (isLoading && !quizStarted) {
         return (
             <div className="flex min-h-screen flex-col items-center justify-center p-4 text-center">
                 <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
@@ -148,7 +151,7 @@ export default function QuizPage() {
                         <p className="text-muted-foreground">{topic.overview}</p>
                     </CardHeader>
                     <CardContent className="prose dark:prose-invert max-w-none">
-                        <p>{topic.notes}</p>
+                        <p className="whitespace-pre-wrap">{topic.notes}</p>
                     </CardContent>
                     <CardFooter>
                         <Button className="w-full" onClick={() => setQuizStarted(true)}>Start Quiz</Button>
@@ -172,25 +175,31 @@ export default function QuizPage() {
                     <p className="text-lg text-foreground pt-2">{currentQuestion.question}</p>
                 </CardHeader>
                 <CardContent>
-                    <RadioGroup value={selectedAnswer || ''} onValueChange={setSelectedAnswer} disabled={isCorrect !== null}>
-                        {currentQuestion.options.map((option, index) => {
-                            const isSelected = selectedAnswer === option;
-                            const isTheCorrectAnswer = currentQuestion.answer === option;
+                     {isLoading ? (
+                        <div className="flex items-center justify-center p-8">
+                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                        </div>
+                    ) : (
+                        <RadioGroup value={selectedAnswer || ''} onValueChange={setSelectedAnswer} disabled={isCorrect !== null}>
+                            {currentQuestion.options.map((option, index) => {
+                                const isSelected = selectedAnswer === option;
+                                const isTheCorrectAnswer = currentQuestion.answer === option;
 
-                            return (
-                                <Label key={index} 
-                                className={cn(
-                                    "flex items-center space-x-3 rounded-lg border p-4 transition-all",
-                                    isCorrect === null && isSelected && "border-primary ring-2 ring-primary",
-                                    isCorrect !== null && isTheCorrectAnswer && "border-green-500 bg-green-500/10 text-green-700",
-                                    isCorrect === false && isSelected && "border-destructive bg-destructive/10 text-destructive"
-                                )}>
-                                    <RadioGroupItem value={option} id={`r${index}`} />
-                                    <span>{option}</span>
-                                </Label>
-                            )
-                        })}
-                    </RadioGroup>
+                                return (
+                                    <Label key={index} 
+                                    className={cn(
+                                        "flex items-center space-x-3 rounded-lg border p-4 transition-all",
+                                        isCorrect === null && isSelected && "border-primary ring-2 ring-primary",
+                                        isCorrect !== null && isTheCorrectAnswer && "border-green-500 bg-green-500/10 text-green-700",
+                                        isCorrect === false && isSelected && "border-destructive bg-destructive/10 text-destructive"
+                                    )}>
+                                        <RadioGroupItem value={option} id={`r${index}`} />
+                                        <span>{option}</span>
+                                    </Label>
+                                )
+                            })}
+                        </RadioGroup>
+                    )}
                     {isCorrect !== null && (
                         <div className={cn("mt-4 flex items-center gap-2 font-bold p-4 rounded-lg", isCorrect ? "bg-green-500/10 text-green-700" : "bg-destructive/10 text-destructive")}>
                             {isCorrect ? <CheckCircle2 /> : <XCircle />}
