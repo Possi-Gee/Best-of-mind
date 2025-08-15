@@ -10,11 +10,9 @@ import {
 import { Button } from '@/components/ui/button';
 import {
   Calculator,
-  BrainCircuit,
   NotebookText,
   BookMarked,
   ChevronRight,
-  User,
   Loader2,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -29,22 +27,16 @@ const quickAccessItems = [
     color: 'bg-red-100 dark:bg-red-900/30 text-red-500 dark:text-red-400',
   },
   {
-    title: 'Quiz',
-    icon: BrainCircuit,
-    href: '/quiz/world-war-2?subject=social-studies',
-    color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-500 dark:text-blue-400',
+    title: 'Subjects',
+    icon: BookMarked,
+    href: '/subjects',
+    color: 'bg-green-100 dark:bg-green-900/30 text-green-500 dark:text-green-400',
   },
   {
     title: 'Notes',
     icon: NotebookText,
     href: '/notes',
     color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-500 dark:text-yellow-400',
-  },
-  {
-    title: 'My Courses',
-    icon: BookMarked,
-    href: '/subjects',
-    color: 'bg-green-100 dark:bg-green-900/30 text-green-500 dark:text-green-400',
   },
 ];
 
@@ -87,7 +79,7 @@ export default function HomePage() {
       </header>
 
       <section>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-3 sm:grid-cols-3 gap-4">
           {quickAccessItems.map((item) => (
             <Link href={item.href} key={item.title}>
               <Card className="hover:bg-muted/50 transition-colors text-center p-4 h-full flex flex-col justify-center items-center shadow-lg hover:shadow-primary/20">
@@ -117,7 +109,7 @@ export default function HomePage() {
                       <p className="text-sm text-muted-foreground">{subject.name}</p>
                     </div>
                     <Button variant="ghost" size="icon" asChild>
-                      <Link href={`/quiz/${topic.id}?subject=${subject.id}`}><ChevronRight className="h-5 w-5"/></Link>
+                      <Link href={`/subjects/${subject.id}`}><ChevronRight className="h-5 w-5"/></Link>
                     </Button>
                   </li>
                 );
