@@ -7,17 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { ArrowLeft, User, Camera, Loader2 } from 'lucide-react';
+import { ArrowLeft, User, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-
-const sampleAvatars = [
-  null,
-  'https://placehold.co/128x128/E183B3/441829.png',
-  'https://placehold.co/128x128/C92A78/F9E4E9.png',
-  'https://placehold.co/128x128/F9E4E9/441829.png',
-];
 
 export default function EditProfilePage() {
   const router = useRouter();
@@ -55,12 +48,6 @@ export default function EditProfilePage() {
     } finally {
         setLoading(false);
     }
-  };
-
-  const handleChangePhoto = () => {
-    const currentIndex = sampleAvatars.findIndex(a => a === avatar);
-    const nextIndex = (currentIndex + 1) % sampleAvatars.length;
-    setAvatar(sampleAvatars[nextIndex]);
   };
 
   if (authLoading || !userProfile) {
@@ -101,10 +88,6 @@ export default function EditProfilePage() {
                         {name.split(' ').map(n => n[0]).join('')}
                     </AvatarFallback>
                 </Avatar>
-                <Button variant="outline" onClick={handleChangePhoto} disabled={loading}>
-                    <Camera className="mr-2 h-4 w-4" />
-                    Change Photo
-                </Button>
             </div>
 
           <div className="space-y-2">
