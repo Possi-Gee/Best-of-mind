@@ -1,3 +1,4 @@
+
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
@@ -6,12 +7,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  "apiKey": "YOUR_API_KEY",
+  "apiKey": "AIzaSyDQzQ3Ga4imesNJF3XxblvGzxlAbr3q7gU",
   "authDomain": "best-of-mind-4fxcc.firebaseapp.com",
   "projectId": "best-of-mind-4fxcc",
   "storageBucket": "best-of-mind-4fxcc.appspot.com",
-  "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
-  "appId": "YOUR_APP_ID"
+  "messagingSenderId": "1055615947567",
+  "appId": "1:1055615947567:web:4b503fc1cc22538e1c07da"
 };
 
 // Initialize Firebase
