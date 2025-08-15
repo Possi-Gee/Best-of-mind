@@ -6,16 +6,74 @@ import { notFound, useParams } from 'next/navigation';
 import { getSubjectById, type Topic } from '@/lib/subjects';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Download } from 'lucide-react';
+import { ArrowLeft, BookOpen, Download, Plus, UploadCloud, Loader2, File, X } from 'lucide-react';
+import { useAuth } from '@/hooks/use-auth';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import React, { useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
+
+// This will be replaced with Firestore calls
+import { subjects as staticSubjects } from '@/lib/subjects';
+
 
 export default function SubjectDetailsPage() {
   const params = useParams();
+  const { toast } = useToast();
+  const { userProfile } = useAuth();
   const subjectId = Array.isArray(params.subject) ? params.subject[0] : params.subject;
+  
+  // For now, we still get the basic subject info statically.
+  // This will be replaced by a dynamic fetch from Firestore.
   const subject = getSubjectById(subjectId);
+
+  // States for the upload dialog
+  const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [resourceName, setResourceName] = useState('');
+  const [uploading, setUploading] = useState(false);
+  
+  // This is a placeholder. We'll add a 'role' to the userProfile later.
+  const isTutor = userProfile?.email?.includes('tutor');
 
   if (!subject) {
     notFound();
   }
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+        setSelectedFile(e.target.files[0]);
+        if (!resourceName) {
+            setResourceName(e.target.files[0].name.replace(/\.[^/.]+$/, ""));
+        }
+    }
+  }
+
+  const handleUpload = async () => {
+    if (!selectedFile || !resourceName) {
+        toast({ title: "Missing Information", description: "Please provide a name and select a file.", variant: "destructive" });
+        return;
+    }
+    setUploading(true);
+    try {
+        // Here we would call a function to upload the file to Firebase Storage
+        // and update the topic in Firestore.
+        console.log("Uploading:", { resourceName, file: selectedFile.name });
+        await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate upload
+        
+        toast({ title: "Upload Successful", description: `"${resourceName}" has been added.` });
+        
+        // Reset and close dialog
+        setIsUploadDialogOpen(false);
+        setSelectedFile(null);
+        setResourceName('');
+    } catch (error) {
+        toast({ title: "Upload Failed", description: "Could not upload the file. Please try again.", variant: "destructive" });
+    } finally {
+        setUploading(false);
+    }
+  }
+
 
   return (
     <div className="p-4 sm:p-6">
@@ -36,9 +94,64 @@ export default function SubjectDetailsPage() {
       </header>
       
       <Card>
-          <CardHeader>
-              <CardTitle className="font-headline">Topics & Resources</CardTitle>
-              <CardDescription>Explore the topics and download helpful materials.</CardDescription>
+          <CardHeader className="flex-row items-center justify-between">
+              <div>
+                <CardTitle className="font-headline">Topics & Resources</CardTitle>
+                <CardDescription>Explore the topics and download helpful materials.</CardDescription>
+              </div>
+              {isTutor && (
+                 <Dialog open={isUploadDialogOpen} onOpenChange={setIsUploadDialogOpen}>
+                    <DialogTrigger asChild>
+                        <Button><Plus className="mr-2 h-4 w-4" /> Add Resource</Button>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Add a New Resource</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4 py-4">
+                           <Input 
+                                placeholder="Resource Name (e.g. Chapter 1 Slides)"
+                                value={resourceName}
+                                onChange={(e) => setResourceName(e.target.value)}
+                                disabled={uploading}
+                            />
+                            <div className="relative">
+                                <Input 
+                                    id="file-upload"
+                                    type="file" 
+                                    className="hidden"
+                                    onChange={handleFileSelect}
+                                    disabled={uploading}
+                                />
+                                <label htmlFor="file-upload" className="cursor-pointer">
+                                    <div className="flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-lg text-muted-foreground hover:border-primary hover:text-primary">
+                                       <UploadCloud className="h-10 w-10 mb-2"/>
+                                       <p className="font-semibold">{selectedFile ? "File Selected" : "Click to select a file"}</p>
+                                    </div>
+                                </label>
+                            </div>
+                            {selectedFile && (
+                                <div className="flex items-center justify-between p-2 rounded-lg bg-muted text-sm">
+                                    <div className="flex items-center gap-2">
+                                        <File className="h-4 w-4" />
+                                        <span className="truncate">{selectedFile.name}</span>
+                                    </div>
+                                    <Button variant="ghost" size="icon" onClick={() => setSelectedFile(null)} disabled={uploading}>
+                                        <X className="h-4 w-4"/>
+                                    </Button>
+                                </div>
+                            )}
+
+                        </div>
+                        <div className="flex justify-end gap-2">
+                            <Button variant="ghost" onClick={() => setIsUploadDialogOpen(false)} disabled={uploading}>Cancel</Button>
+                            <Button onClick={handleUpload} disabled={uploading}>
+                                {uploading ? <Loader2 className="animate-spin" /> : 'Upload'}
+                            </Button>
+                        </div>
+                    </DialogContent>
+                 </Dialog>
+              )}
           </CardHeader>
           <CardContent>
               <ul className="space-y-4">
@@ -56,7 +169,7 @@ export default function SubjectDetailsPage() {
                                <div className="flex flex-col gap-2">
                                 {topic.resources.map(resource => (
                                     <Button variant="outline" asChild key={resource.name} className="justify-start">
-                                        <Link href={resource.url} target="_blank">
+                                        <Link href={resource.url} target="_blank" download>
                                             <Download className="mr-2 h-4 w-4" />
                                             {resource.name}
                                         </Link>
@@ -73,3 +186,4 @@ export default function SubjectDetailsPage() {
     </div>
   );
 }
+

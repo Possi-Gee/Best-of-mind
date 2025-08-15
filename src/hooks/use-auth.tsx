@@ -28,6 +28,7 @@ export interface UserProfile {
   email: string;
   avatar: string;
   initials: string;
+  role: 'student' | 'tutor';
 }
 
 interface AuthContextType {
@@ -49,7 +50,11 @@ const formatUserProfile = (user: User): UserProfile => {
   const email = user.email || '';
   const avatar = user.photoURL || '';
   const initials = name.split(' ').map(n => n[0]).join('');
-  return { name, email, avatar, initials };
+  
+  // For now, let's assign role based on email for prototype purposes
+  const role = email.includes('tutor') ? 'tutor' : 'student';
+
+  return { name, email, avatar, initials, role };
 };
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
@@ -81,6 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
     await firebaseUpdateProfile(userCredential.user, { displayName: name });
     setUserProfile(formatUserProfile(userCredential.user));
+    // In a real app, you'd set the user's role in your database (e.g., Firestore) here.
     return userCredential;
   };
   
