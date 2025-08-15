@@ -51,8 +51,9 @@ const formatUserProfile = (user: User): UserProfile => {
   const avatar = user.photoURL || '';
   const initials = name.split(' ').map(n => n[0]).join('');
   
-  // For now, let's assign role based on email for prototype purposes
-  const role = email.includes('tutor') ? 'tutor' : 'student';
+  // For prototype purposes, assign role based on email.
+  // In a real app, this role would be stored and retrieved from a database like Firestore.
+  const role = email.toLowerCase().includes('tutor') ? 'tutor' : 'student';
 
   return { name, email, avatar, initials, role };
 };

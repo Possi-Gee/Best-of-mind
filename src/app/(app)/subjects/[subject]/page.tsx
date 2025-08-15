@@ -12,9 +12,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input';
 import React, { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
-
-// This will be replaced with Firestore calls
-import { subjects as staticSubjects } from '@/lib/subjects';
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { v4 as uuidv4 } from 'uuid';
+import { storage } from '@/lib/firebase';
 
 
 export default function SubjectDetailsPage() {
@@ -33,8 +33,7 @@ export default function SubjectDetailsPage() {
   const [resourceName, setResourceName] = useState('');
   const [uploading, setUploading] = useState(false);
   
-  // This is a placeholder. We'll add a 'role' to the userProfile later.
-  const isTutor = userProfile?.email?.includes('tutor');
+  const isTutor = userProfile?.role === 'tutor';
 
   if (!subject) {
     notFound();
@@ -56,10 +55,17 @@ export default function SubjectDetailsPage() {
     }
     setUploading(true);
     try {
-        // Here we would call a function to upload the file to Firebase Storage
-        // and update the topic in Firestore.
-        console.log("Uploading:", { resourceName, file: selectedFile.name });
-        await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate upload
+        const fileExtension = selectedFile.name.split('.').pop();
+        const fileName = `${uuidv4()}.${fileExtension}`;
+        const storageRef = ref(storage, `resources/${subject.id}/${fileName}`);
+        
+        await uploadBytes(storageRef, selectedFile);
+        const downloadURL = await getDownloadURL(storageRef);
+
+        console.log("File available at", downloadURL);
+        
+        // In a real app, you would now save this downloadURL and resourceName 
+        // to your Firestore database under the correct topic.
         
         toast({ title: "Upload Successful", description: `"${resourceName}" has been added.` });
         
@@ -67,7 +73,8 @@ export default function SubjectDetailsPage() {
         setIsUploadDialogOpen(false);
         setSelectedFile(null);
         setResourceName('');
-    } catch (error) {
+    } catch (error: any) {
+        console.error("Upload Error:", error);
         toast({ title: "Upload Failed", description: "Could not upload the file. Please try again.", variant: "destructive" });
     } finally {
         setUploading(false);
