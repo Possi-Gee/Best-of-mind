@@ -35,13 +35,15 @@ export default function LoginPage() {
                 return 'Please enter a valid email address.';
             case 'auth/user-not-found':
             case 'auth/wrong-password':
-                return 'Invalid email or password.';
+            case 'auth/invalid-credential':
+                return 'Invalid email or password. Please try again.';
             case 'auth/email-already-in-use':
                 return 'An account with this email already exists.';
             case 'auth/weak-password':
                 return 'Your password must be at least 6 characters long.';
             case 'auth/api-key-not-valid':
-                return 'There was a problem connecting to the server. Please try again later.'
+            case 'auth/network-request-failed':
+                return 'There was a problem connecting to the server. Please check your network connection and try again later.'
             default:
                 return 'An unexpected error occurred. Please try again.';
         }
