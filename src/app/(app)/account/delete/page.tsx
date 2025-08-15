@@ -64,7 +64,7 @@ export default function DeleteAccountPage() {
             <CardTitle>Are you absolutely sure?</CardTitle>
           </div>
           <CardDescription className="pt-2">
-            This action is permanent and will remove all your data associated with Best of Mind. This includes your profile, quiz history, and all your notes. Once your account is deleted, it cannot be recovered.
+            This action is permanent and will remove all your data associated with Best of Mind. This includes your profile and all your notes. Once your account is deleted, it cannot be recovered.
           </CardDescription>
         </CardHeader>
         <CardContent>

@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { ArrowLeft } from 'lucide-react';
 
 const notificationSettings = [
-    { id: 'quiz-reminders', label: 'Quiz Reminders', description: 'Get notified about upcoming quizzes.' },
     { id: 'new-content', label: 'New Content', description: 'Get notified when new subjects or topics are added.' },
     { id: 'promotions', label: 'Promotions', description: 'Receive special offers and updates.' },
 ];
