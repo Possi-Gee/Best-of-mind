@@ -6,7 +6,7 @@ import { notFound, useParams } from 'next/navigation';
 import { getSubjectById, type Topic } from '@/lib/subjects';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, BookOpen, Download, Plus, UploadCloud, Loader2, File, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Download, Plus, UploadCloud, Loader2, File, X, Lightbulb } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -163,21 +163,32 @@ export default function SubjectDetailsPage() {
                             <p className="whitespace-pre-wrap">{topic.notes}</p>
                           </div>
 
-                          {topic.resources.length > 0 && (
-                            <div>
-                               <h4 className="font-semibold text-sm mb-2">Downloads</h4>
-                               <div className="flex flex-col gap-2">
-                                {topic.resources.map(resource => (
-                                    <Button variant="outline" asChild key={resource.name} className="justify-start">
-                                        <Link href={resource.url} target="_blank" download>
-                                            <Download className="mr-2 h-4 w-4" />
-                                            {resource.name}
-                                        </Link>
-                                    </Button>
-                                ))}
-                               </div>
-                            </div>
-                          )}
+                          <div className="flex flex-col gap-2">
+                            {topic.resources.length > 0 && (
+                                <div>
+                                <h4 className="font-semibold text-sm mb-2">Downloads</h4>
+                                <div className="flex flex-col gap-2">
+                                    {topic.resources.map(resource => (
+                                        <Button variant="outline" asChild key={resource.name} className="justify-start">
+                                            <Link href={resource.url} target="_blank" download>
+                                                <Download className="mr-2 h-4 w-4" />
+                                                {resource.name}
+                                            </Link>
+                                        </Button>
+                                    ))}
+                                </div>
+                                </div>
+                            )}
+
+                            {topic.quiz && topic.quiz.length > 0 && (
+                                <Button asChild>
+                                    <Link href={`/subjects/${subject.id}/quiz?topicId=${topic.id}`}>
+                                        <Lightbulb className="mr-2 h-4 w-4" />
+                                        Start Quiz
+                                    </Link>
+                                </Button>
+                            )}
+                          </div>
                       </li>
                   ))}
               </ul>

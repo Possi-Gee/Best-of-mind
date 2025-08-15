@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, LibraryBig, NotebookText, CircleUserRound } from 'lucide-react';
+import { Home, LibraryBig, NotebookText, CircleUserRound, Lightbulb } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -19,7 +19,7 @@ export default function BottomNav() {
     <div className="fixed bottom-0 left-0 right-0 z-10 h-16 bg-card/80 backdrop-blur-sm">
         <nav className="mx-auto grid h-full max-w-md grid-cols-4 items-center border-t">
             {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/');
             return (
                 <Link 
                     key={item.href} 

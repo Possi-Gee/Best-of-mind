@@ -1,20 +1,30 @@
 import type { LucideIcon } from "lucide-react";
 import { Landmark, Sigma, FlaskConical, Feather, BrainCircuit, Atom, Calculator, Code } from "lucide-react";
 
+export interface Resource {
+  name: string;
+  type: 'PDF' | 'Video' | 'Link';
+  url: string;
+}
+
+export interface Question {
+  question: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+}
+
 export interface Topic {
   id: string;
   title: string;
   overview: string;
   notes: string;
-  resources: {
-    name: string;
-    type: 'PDF' | 'Video' | 'Link';
-    url: string;
-  }[];
+  resources: Resource[];
+  quiz?: Question[];
 }
 
 export interface Subject {
-  id: string;
+  id:string;
   name: string;
   icon: LucideIcon;
   description: string;
@@ -68,6 +78,26 @@ Consequences of the War:
         resources: [
           { name: "WWII Timeline.pdf", type: 'PDF', url: '#' },
           { name: "Crash Course History: WWII", type: 'Video', url: '#' },
+        ],
+        quiz: [
+          {
+            question: "What event is considered the primary trigger for the start of World War II in Europe?",
+            options: ["The bombing of Pearl Harbor", "The signing of the Treaty of Versailles", "The invasion of Poland by Germany", "The Battle of Britain"],
+            correctAnswer: "The invasion of Poland by Germany",
+            explanation: "Germany's invasion of Poland on September 1, 1939, led Britain and France to declare war on Germany, officially starting WWII in Europe."
+          },
+          {
+            question: "What was the name of the Allied strategy in the Pacific Theater?",
+            options: ["Blitzkrieg", "Island Hopping", "Trench Warfare", "Guerrilla Warfare"],
+            correctAnswer: "Island Hopping",
+            explanation: "The Allied strategy in the Pacific was called 'Island Hopping,' which involved capturing key islands to use as bases for the next advance towards Japan."
+          },
+          {
+            question: "The Battle of Stalingrad was a turning point on which front?",
+            options: ["The Western Front", "The Pacific Theater", "The Eastern Front", "The North African Campaign"],
+            correctAnswer: "The Eastern Front",
+            explanation: "The Battle of Stalingrad (1942-43) was a decisive Soviet victory that halted the German advance into the Soviet Union and marked a major turning point on the Eastern Front."
+          }
         ]
       },
       {
@@ -217,6 +247,20 @@ End of the Cold War:
         -   Quadratic Formula: x = [-b Â± âˆš(bÂ² - 4ac)] / 2a`,
         resources: [
           { name: "Algebra Formulas Sheet.pdf", type: 'PDF', url: '#' },
+        ],
+        quiz: [
+          {
+            question: "What is the value of x in the equation 2x - 4 = 10?",
+            options: ["5", "7", "14", "28"],
+            correctAnswer: "7",
+            explanation: "To solve for x, first add 4 to both sides of the equation to get 2x = 14. Then, divide both sides by 2 to get x = 7."
+          },
+          {
+            question: "What is the y-intercept in the equation y = 3x + 5?",
+            options: ["3", "5", "3x", "y"],
+            correctAnswer: "5",
+            explanation: "In the slope-intercept form y = mx + b, 'b' represents the y-intercept. In this equation, b is 5."
+          }
         ]
       },
       {
@@ -620,9 +664,11 @@ Literary Devices:
   },
 ];
 
-export const getSubjectById = (id: string) => subjects.find(s => s.id === id);
+export const getSubjectById = (id: string): Subject | undefined => {
+    return subjects.find(s => s.id === id);
+}
 
-export const getTopicById = (subjectId: string, topicId: string) => {
+export const getTopicById = (subjectId: string, topicId: string): Topic | undefined => {
     const subject = getSubjectById(subjectId);
     return subject?.topics.find(t => t.id === topicId);
 }
