@@ -4,6 +4,7 @@ import Link from 'next/link';
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -14,6 +15,7 @@ import {
   BookMarked,
   ChevronRight,
   Loader2,
+  UploadCloud,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subjects } from '@/lib/subjects';
@@ -61,6 +63,8 @@ export default function HomePage() {
     )
   }
 
+  const isTutor = userProfile.role === 'tutor';
+
   return (
     <div className="p-4 sm:p-6 space-y-6">
       <header className="flex items-center justify-between">
@@ -69,7 +73,7 @@ export default function HomePage() {
             Welcome, {userProfile.name.split(' ')[0]}!
           </h1>
           <p className="text-muted-foreground">
-            Let&apos;s continue your learning adventure.
+            {isTutor ? "Manage your content and help students learn." : "Let's continue your learning adventure."}
           </p>
         </div>
         <Avatar className="bg-muted">
@@ -78,46 +82,64 @@ export default function HomePage() {
         </Avatar>
       </header>
 
-      <section>
-        <div className="grid grid-cols-3 sm:grid-cols-3 gap-4">
-          {quickAccessItems.map((item) => (
-            <Link href={item.href} key={item.title}>
-              <Card className="hover:bg-muted/50 transition-colors text-center p-4 h-full flex flex-col justify-center items-center shadow-lg hover:shadow-primary/20">
-                <div className={`p-3 rounded-full ${item.color}`}>
-                  <item.icon className="h-6 w-6" />
-                </div>
-                <p className="mt-2 text-sm font-semibold text-foreground">{item.title}</p>
-              </Card>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <Card>
-          <CardHeader>
-            <CardTitle className="font-headline">Recent Topics</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className="space-y-4">
-              {recentTopics.map(({ subject, topic }, index) => {
-                if (!subject || !topic) return null;
-                return (
-                  <li key={index} className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-foreground">{topic.title}</p>
-                      <p className="text-sm text-muted-foreground">{subject.name}</p>
-                    </div>
-                    <Button variant="ghost" size="icon" asChild>
-                      <Link href={`/subjects/${subject.id}`}><ChevronRight className="h-5 w-5"/></Link>
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          </CardContent>
+      {isTutor ? (
+        <Card className="text-center">
+            <CardHeader>
+                <CardTitle className="font-headline">Tutor Dashboard</CardTitle>
+                <CardDescription>Upload and manage learning materials.</CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col items-center gap-4">
+                <UploadCloud className="h-16 w-16 text-primary" />
+                <p>Go to a subject to add new resources for your students.</p>
+                <Button asChild>
+                    <Link href="/subjects">View Subjects</Link>
+                </Button>
+            </CardContent>
         </Card>
-      </section>
+      ) : (
+        <>
+            <section>
+                <div className="grid grid-cols-3 sm:grid-cols-3 gap-4">
+                {quickAccessItems.map((item) => (
+                    <Link href={item.href} key={item.title}>
+                    <Card className="hover:bg-muted/50 transition-colors text-center p-4 h-full flex flex-col justify-center items-center shadow-lg hover:shadow-primary/20">
+                        <div className={`p-3 rounded-full ${item.color}`}>
+                        <item.icon className="h-6 w-6" />
+                        </div>
+                        <p className="mt-2 text-sm font-semibold text-foreground">{item.title}</p>
+                    </Card>
+                    </Link>
+                ))}
+                </div>
+            </section>
+
+            <section>
+                <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Recent Topics</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-4">
+                    {recentTopics.map(({ subject, topic }, index) => {
+                        if (!subject || !topic) return null;
+                        return (
+                        <li key={index} className="flex items-center justify-between">
+                            <div>
+                            <p className="font-semibold text-foreground">{topic.title}</p>
+                            <p className="text-sm text-muted-foreground">{subject.name}</p>
+                            </div>
+                            <Button variant="ghost" size="icon" asChild>
+                            <Link href={`/subjects/${subject.id}`}><ChevronRight className="h-5 w-5"/></Link>
+                            </Button>
+                        </li>
+                        );
+                    })}
+                    </ul>
+                </CardContent>
+                </Card>
+            </section>
+        </>
+      )}
     </div>
   );
 }

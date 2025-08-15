@@ -99,6 +99,11 @@ export default function EditProfilePage() {
             <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} disabled={true} />
             <p className="text-xs text-muted-foreground">Changing email is not supported in this prototype.</p>
           </div>
+           <div className="space-y-2">
+            <Label htmlFor="role">Role</Label>
+            <Input id="role" value={userProfile.role || 'N/A'} disabled={true} />
+            <p className="text-xs text-muted-foreground">Changing your role is not supported here.</p>
+          </div>
         </CardContent>
         <CardFooter>
           <Button onClick={handleSave} disabled={loading}>

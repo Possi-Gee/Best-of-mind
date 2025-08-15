@@ -2,7 +2,6 @@
 "use client"
 
 import Link from 'next/link';
-import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -11,6 +10,7 @@ import type { LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
+import React from 'react';
 
 interface AccountListItem {
   icon: LucideIcon;
@@ -78,6 +78,7 @@ export default function AccountPage() {
             <div className="flex-grow">
                 <p className="text-lg font-bold text-foreground">{userProfile.name}</p>
                 <p className="text-muted-foreground">{userProfile.email}</p>
+                 <p className="text-sm text-primary font-semibold capitalize mt-1">{userProfile.role}</p>
             </div>
             <Button variant="ghost" size="icon" asChild>
                 <Link href="/account/edit">

@@ -7,7 +7,6 @@ import {
   createContext,
   useContext,
   ReactNode,
-  useCallback,
 } from 'react';
 import {
   onAuthStateChanged,
@@ -22,13 +21,15 @@ import {
 } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
+import RoleSelection from '@/app/(app)/role-selection/page';
+import { Loader2 } from 'lucide-react';
 
 export interface UserProfile {
   name: string;
   email: string;
   avatar: string;
   initials: string;
-  role: 'student' | 'tutor';
+  role: 'student' | 'tutor' | null;
 }
 
 interface AuthContextType {
@@ -40,7 +41,7 @@ interface AuthContextType {
   signInWithGoogle: () => Promise<any>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
-  updateProfile: (name: string, email: string, avatar: string) => Promise<void>;
+  updateProfile: (name: string, email: string, avatar: string, role?: 'student' | 'tutor') => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -50,11 +51,12 @@ const formatUserProfile = (user: User): UserProfile => {
   const email = user.email || '';
   const avatar = user.photoURL || '';
 
-  // Role is stored in the displayName, e.g., "Jane Doe (Tutor)"
   const roleMatch = displayName.match(/\(([^)]+)\)/);
-  const role: 'student' | 'tutor' = roleMatch && roleMatch[1].toLowerCase() === 'tutor' ? 'tutor' : 'student';
+  let role: 'student' | 'tutor' | null = null;
+  if (roleMatch && (roleMatch[1].toLowerCase() === 'tutor' || roleMatch[1].toLowerCase() === 'student')) {
+    role = roleMatch[1].toLowerCase() as 'student' | 'tutor';
+  }
   
-  // Remove role from the name for display
   const name = displayName.replace(/\s*\(([^)]+)\)/, '').trim();
 
   const initials = name.split(' ').map(n => n[0]).join('');
@@ -90,12 +92,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const signUp = async (email: string, pass: string, name: string, role: 'student' | 'tutor') => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
     
-    // For the prototype, we store the role in the display name.
     const displayNameWithRole = `${name} (${role})`;
     
     await firebaseUpdateProfile(userCredential.user, { displayName: displayNameWithRole });
     
-    // Force a reload of the user to get the updated profile
     await userCredential.user.reload();
     const updatedUser = auth.currentUser;
 
@@ -109,17 +109,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
-    const result = await signInWithPopup(auth, provider);
-
-    // For Google Sign-In, we'll default the role to 'student'
-    if (result.user && !result.user.displayName?.includes('(student)')) {
-        const displayNameWithRole = `${result.user.displayName} (student)`;
-        await firebaseUpdateProfile(result.user, { displayName: displayNameWithRole });
-        await result.user.reload();
-        const updatedUser = auth.currentUser;
-        if(updatedUser) setUserProfile(formatUserProfile(updatedUser));
-    }
-    return result;
+    return signInWithPopup(auth, provider);
   };
   
   const signOut = async () => {
@@ -136,16 +126,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const updateProfile = async (name: string, email: string, avatar: string) => {
+  const updateProfile = async (name: string, email: string, avatar: string, role?: 'student' | 'tutor') => {
     if (auth.currentUser && userProfile) {
-        const displayNameWithRole = `${name} (${userProfile.role})`;
+        const currentRole = role || userProfile.role;
+        const displayNameWithRole = `${name} (${currentRole})`;
         await firebaseUpdateProfile(auth.currentUser, {
             displayName: displayNameWithRole,
             photoURL: avatar,
         });
-        // Not updating email as it's a sensitive operation
         await auth.currentUser.reload();
-        setUserProfile(formatUserProfile(auth.currentUser));
+        const updatedUser = auth.currentUser;
+        if (updatedUser) {
+            setUserProfile(formatUserProfile(updatedUser));
+        }
     } else {
         throw new Error("No user is currently signed in.");
     }
@@ -163,7 +156,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     updateProfile,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  // We add this special wrapper to handle role selection without breaking rules of hooks
+  const AppLayoutWrapper = ({ children }: { children: ReactNode }) => {
+    const { user, loading, userProfile } = useContext(AuthContext)!;
+
+    if (loading) {
+      return <div className="flex justify-center items-center h-screen"><Loader2 className="h-8 w-8 animate-spin" /></div>;
+    }
+    
+    if (user && !userProfile?.role) {
+      return <RoleSelection />
+    }
+
+    return <>{children}</>;
+  }
+
+
+  return (
+    <AuthContext.Provider value={value}>
+      <AppLayoutWrapper>{children}</AppLayoutWrapper>
+    </AuthContext.Provider>
+  );
 };
 
 export const useAuth = (): AuthContextType => {
