@@ -7,9 +7,9 @@ import { getAuth } from "firebase/auth";
 // Your web app's Firebase configuration
 const firebaseConfig = {
   "apiKey": "YOUR_API_KEY",
-  "authDomain": "your-project-id.firebaseapp.com",
-  "projectId": "your-project-id",
-  "storageBucket": "your-project-id.appspot.com",
+  "authDomain": "best-of-mind-4fxcc.firebaseapp.com",
+  "projectId": "best-of-mind-4fxcc",
+  "storageBucket": "best-of-mind-4fxcc.appspot.com",
   "messagingSenderId": "YOUR_MESSAGING_SENDER_ID",
   "appId": "YOUR_APP_ID"
 };
