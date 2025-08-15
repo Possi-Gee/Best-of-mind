@@ -14,6 +14,7 @@ import { GoogleIcon, FacebookIcon } from '@/components/icons';
 import { useAuth } from '@/hooks/use-auth';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 export default function LoginPage() {
   const { signIn, signUp, signInWithGoogle } = useAuth();
@@ -27,6 +28,7 @@ export default function LoginPage() {
   const [signUpName, setSignUpName] = useState('');
   const [signUpEmail, setSignUpEmail] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
+  const [signUpRole, setSignUpRole] = useState<'student' | 'tutor'>('student');
 
   const getFriendlyErrorMessage = (error: any) => {
     if (error.code) {
@@ -72,7 +74,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await signUp(signUpEmail, signUpPassword, signUpName);
+      await signUp(signUpEmail, signUpPassword, signUpName, signUpRole);
       router.push('/home');
     } catch (err: any) {
        toast({
@@ -157,6 +159,19 @@ export default function LoginPage() {
                     <div className="grid gap-2">
                         <Label htmlFor="signup-password">Password</Label>
                         <Input id="signup-password" type="password" required value={signUpPassword} onChange={e => setSignUpPassword(e.target.value)} disabled={loading}/>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label>I am a...</Label>
+                        <RadioGroup defaultValue="student" value={signUpRole} onValueChange={(value) => setSignUpRole(value as 'student' | 'tutor')} className="flex gap-4">
+                            <Label htmlFor="role-student" className="flex items-center gap-2 cursor-pointer">
+                                <RadioGroupItem value="student" id="role-student" />
+                                Student
+                            </Label>
+                            <Label htmlFor="role-tutor" className="flex items-center gap-2 cursor-pointer">
+                                <RadioGroupItem value="tutor" id="role-tutor" />
+                                Tutor
+                            </Label>
+                        </RadioGroup>
                     </div>
                     <Button type="submit" className="w-full font-bold" disabled={loading}>
                         {loading ? <Loader2 className="animate-spin" /> : 'Create Account'}

@@ -102,7 +102,7 @@ export default function EditProfilePage() {
         </CardContent>
         <CardFooter>
           <Button onClick={handleSave} disabled={loading}>
-            {loading ? <Loader2 className="animate-spin"/> : 'Save Changes'}
+            {loading ? <Loader2 className="animate-spin" /> : 'Save Changes'}
           </Button>
         </CardFooter>
       </Card>

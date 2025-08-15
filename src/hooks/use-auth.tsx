@@ -36,7 +36,7 @@ interface AuthContextType {
   userProfile: UserProfile | null;
   loading: boolean;
   signIn: (email: string, pass: string) => Promise<any>;
-  signUp: (email: string, pass: string, name: string) => Promise<any>;
+  signUp: (email: string, pass: string, name: string, role: 'student' | 'tutor') => Promise<any>;
   signInWithGoogle: () => Promise<any>;
   signOut: () => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -46,14 +46,18 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const formatUserProfile = (user: User): UserProfile => {
-  const name = user.displayName || 'New User';
+  const displayName = user.displayName || 'New User';
   const email = user.email || '';
   const avatar = user.photoURL || '';
-  const initials = name.split(' ').map(n => n[0]).join('');
+
+  // Role is stored in the displayName, e.g., "Jane Doe (Tutor)"
+  const roleMatch = displayName.match(/\(([^)]+)\)/);
+  const role: 'student' | 'tutor' = roleMatch && roleMatch[1].toLowerCase() === 'tutor' ? 'tutor' : 'student';
   
-  // For prototype purposes, assign role based on email.
-  // In a real app, this role would be stored and retrieved from a database like Firestore.
-  const role = email.toLowerCase().includes('tutor') ? 'tutor' : 'student';
+  // Remove role from the name for display
+  const name = displayName.replace(/\s*\(([^)]+)\)/, '').trim();
+
+  const initials = name.split(' ').map(n => n[0]).join('');
 
   return { name, email, avatar, initials, role };
 };
@@ -83,17 +87,39 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return signInWithEmailAndPassword(auth, email, pass);
   };
   
-  const signUp = async (email: string, pass: string, name: string) => {
+  const signUp = async (email: string, pass: string, name: string, role: 'student' | 'tutor') => {
     const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-    await firebaseUpdateProfile(userCredential.user, { displayName: name });
-    setUserProfile(formatUserProfile(userCredential.user));
-    // In a real app, you'd set the user's role in your database (e.g., Firestore) here.
+    
+    // For the prototype, we store the role in the display name.
+    const displayNameWithRole = `${name} (${role})`;
+    
+    await firebaseUpdateProfile(userCredential.user, { displayName: displayNameWithRole });
+    
+    // Force a reload of the user to get the updated profile
+    await userCredential.user.reload();
+    const updatedUser = auth.currentUser;
+
+    if (updatedUser) {
+        setUser(updatedUser);
+        setUserProfile(formatUserProfile(updatedUser));
+    }
+    
     return userCredential;
   };
   
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider);
+
+    // For Google Sign-In, we'll default the role to 'student'
+    if (result.user && !result.user.displayName?.includes('(student)')) {
+        const displayNameWithRole = `${result.user.displayName} (student)`;
+        await firebaseUpdateProfile(result.user, { displayName: displayNameWithRole });
+        await result.user.reload();
+        const updatedUser = auth.currentUser;
+        if(updatedUser) setUserProfile(formatUserProfile(updatedUser));
+    }
+    return result;
   };
   
   const signOut = async () => {
@@ -111,13 +137,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const updateProfile = async (name: string, email: string, avatar: string) => {
-    if (auth.currentUser) {
-      await firebaseUpdateProfile(auth.currentUser, {
-        displayName: name,
-        photoURL: avatar,
-      });
-      // Not updating email as it's a sensitive operation
-      setUserProfile(formatUserProfile(auth.currentUser));
+    if (auth.currentUser && userProfile) {
+        const displayNameWithRole = `${name} (${userProfile.role})`;
+        await firebaseUpdateProfile(auth.currentUser, {
+            displayName: displayNameWithRole,
+            photoURL: avatar,
+        });
+        // Not updating email as it's a sensitive operation
+        await auth.currentUser.reload();
+        setUserProfile(formatUserProfile(auth.currentUser));
     } else {
         throw new Error("No user is currently signed in.");
     }
