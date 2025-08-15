@@ -1,14 +1,91 @@
+"use client";
+
+import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Separator } from '@/components/ui/separator';
-import { BrainCircuit } from 'lucide-react';
+import { BrainCircuit, Loader2 } from 'lucide-react';
 import { GoogleIcon, FacebookIcon } from '@/components/icons';
+import { useAuth } from '@/hooks/use-auth';
+import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 export default function LoginPage() {
+  const { signIn, signUp, signInWithGoogle } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+
+  const [signUpName, setSignUpName] = useState('');
+  const [signUpEmail, setSignUpEmail] = useState('');
+  const [signUpPassword, setSignUpPassword] = useState('');
+
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      await signIn(loginEmail, loginPassword);
+      router.push('/home');
+    } catch (err: any) {
+      setError(err.message);
+      toast({
+        title: "Login Failed",
+        description: err.message,
+        variant: "destructive",
+      })
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+    try {
+      await signUp(signUpEmail, signUpPassword, signUpName);
+      router.push('/home');
+    } catch (err: any) {
+      setError(err.message);
+       toast({
+        title: "Sign Up Failed",
+        description: err.message,
+        variant: "destructive",
+      })
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      await signInWithGoogle();
+      router.push('/home');
+    } catch (err: any) {
+      setError(err.message);
+       toast({
+        title: "Google Sign-In Failed",
+        description: err.message,
+        variant: "destructive",
+      })
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
       <div className="absolute top-8 left-8 flex items-center gap-2">
@@ -16,48 +93,62 @@ export default function LoginPage() {
       </div>
       <Card className="w-full max-w-sm shadow-2xl shadow-primary/10">
         <CardHeader className="text-center">
-          <CardTitle className="font-headline text-2xl">Welcome Back!</CardTitle>
-          <CardDescription>Sign in to continue your learning journey.</CardDescription>
+          <CardTitle className="font-headline text-2xl">Welcome!</CardTitle>
+          <CardDescription>Sign in or create an account to continue.</CardDescription>
         </CardHeader>
         <CardContent>
-          <form action="/home" className="grid gap-4">
-            <div className="grid grid-cols-2 gap-4">
-              <Button variant="outline"><GoogleIcon className="mr-2" /> Google</Button>
-              <Button variant="outline"><FacebookIcon className="mr-2 h-4 w-4" /> Facebook</Button>
-            </div>
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <Separator />
-              </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
-              </div>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" required />
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Checkbox id="remember-me" />
-                <Label htmlFor="remember-me" className="text-sm font-normal">Remember me</Label>
-              </div>
-              <Link href="#" className="text-sm text-primary hover:underline">
-                Forgot password?
-              </Link>
-            </div>
-            <Button type="submit" className="w-full font-bold">Sign In</Button>
-          </form>
-          <div className="mt-4 text-center text-sm">
-            Don&apos;t have an account?{' '}
-            <Link href="#" className="text-primary underline">
-              Create account
-            </Link>
-          </div>
+          <Tabs defaultValue="login">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Login</TabsTrigger>
+              <TabsTrigger value="signup">Sign Up</TabsTrigger>
+            </TabsList>
+            <TabsContent value="login">
+              <form onSubmit={handleLogin} className="grid gap-4 pt-4">
+                 <div className="grid grid-cols-2 gap-4">
+                    <Button variant="outline" type="button" onClick={handleGoogleSignIn} disabled={loading}><GoogleIcon className="mr-2" /> Google</Button>
+                    <Button variant="outline" type="button" disabled={true}><FacebookIcon className="mr-2 h-4 w-4" /> Facebook</Button>
+                </div>
+                <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                    <Separator />
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                </div>
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="login-email">Email</Label>
+                  <Input id="login-email" type="email" placeholder="m@example.com" required value={loginEmail} onChange={e => setLoginEmail(e.target.value)} disabled={loading} />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="login-password">Password</Label>
+                  <Input id="login-password" type="password" required value={loginPassword} onChange={e => setLoginPassword(e.target.value)} disabled={loading}/>
+                </div>
+                <Button type="submit" className="w-full font-bold" disabled={loading}>
+                    {loading ? <Loader2 className="animate-spin" /> : 'Sign In'}
+                </Button>
+              </form>
+            </TabsContent>
+            <TabsContent value="signup">
+                <form onSubmit={handleSignUp} className="grid gap-4 pt-4">
+                     <div className="grid gap-2">
+                        <Label htmlFor="signup-name">Full Name</Label>
+                        <Input id="signup-name" type="text" placeholder="Alex Johnson" required value={signUpName} onChange={e => setSignUpName(e.target.value)} disabled={loading}/>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="signup-email">Email</Label>
+                        <Input id="signup-email" type="email" placeholder="m@example.com" required value={signUpEmail} onChange={e => setSignUpEmail(e.target.value)} disabled={loading}/>
+                    </div>
+                    <div className="grid gap-2">
+                        <Label htmlFor="signup-password">Password</Label>
+                        <Input id="signup-password" type="password" required value={signUpPassword} onChange={e => setSignUpPassword(e.target.value)} disabled={loading}/>
+                    </div>
+                    <Button type="submit" className="w-full font-bold" disabled={loading}>
+                        {loading ? <Loader2 className="animate-spin" /> : 'Create Account'}
+                    </Button>
+                </form>
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
     </main>

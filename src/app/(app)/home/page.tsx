@@ -1,3 +1,4 @@
+"use client"
 
 import Link from 'next/link';
 import {
@@ -14,10 +15,11 @@ import {
   BookMarked,
   ChevronRight,
   User,
+  Loader2,
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { subjects } from '@/lib/subjects';
-import { user } from '@/lib/user';
+import { useAuth } from '@/hooks/use-auth';
 
 const quickAccessItems = [
   {
@@ -57,20 +59,30 @@ const recentTopics = [
 });
 
 export default function HomePage() {
+  const { userProfile, loading } = useAuth();
+  
+  if (loading || !userProfile) {
+    return (
+        <div className="flex justify-center items-center h-screen">
+            <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+    )
+  }
+
   return (
     <div className="p-4 sm:p-6 space-y-6">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="font-headline text-2xl font-bold text-foreground">
-            Welcome, {user.name.split(' ')[0]}!
+            Welcome, {userProfile.name.split(' ')[0]}!
           </h1>
           <p className="text-muted-foreground">
             Let&apos;s continue your learning adventure.
           </p>
         </div>
         <Avatar className="bg-muted">
-            <AvatarImage src={user.avatar || undefined} alt={user.name} />
-            <AvatarFallback>{user.initials}</AvatarFallback>
+            <AvatarImage src={userProfile.avatar || undefined} alt={userProfile.name} />
+            <AvatarFallback>{userProfile.initials}</AvatarFallback>
         </Avatar>
       </header>
 

@@ -17,26 +17,29 @@ import {
 } from "@/components/ui/alert-dialog"
 import { ArrowLeft, AlertTriangle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function DeleteAccountPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { deleteAccount } = useAuth();
 
-  const handleDelete = () => {
-    // This is where you would typically call your backend to delete the user's data.
-    // For this prototype, we'll just simulate it.
-    console.log("User account deletion initiated.");
-    
-    toast({
-      title: "Account Deleted",
-      description: "Your account has been successfully deleted.",
-      variant: "destructive",
-    });
-
-    // Redirect to the login page after a short delay
-    setTimeout(() => {
-      router.push('/login');
-    }, 1500);
+  const handleDelete = async () => {
+    try {
+      await deleteAccount();
+      toast({
+        title: "Account Deleted",
+        description: "Your account has been successfully deleted.",
+        variant: "destructive",
+      });
+      // The signOut call inside deleteAccount will trigger redirect
+    } catch (error: any) {
+        toast({
+        title: "Error Deleting Account",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
   };
 
   return (
