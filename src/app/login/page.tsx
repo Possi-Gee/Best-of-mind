@@ -20,7 +20,6 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
@@ -29,19 +28,37 @@ export default function LoginPage() {
   const [signUpEmail, setSignUpEmail] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
 
+  const getFriendlyErrorMessage = (error: any) => {
+    if (error.code) {
+        switch (error.code) {
+            case 'auth/invalid-email':
+                return 'Please enter a valid email address.';
+            case 'auth/user-not-found':
+            case 'auth/wrong-password':
+                return 'Invalid email or password.';
+            case 'auth/email-already-in-use':
+                return 'An account with this email already exists.';
+            case 'auth/weak-password':
+                return 'Your password must be at least 6 characters long.';
+            case 'auth/api-key-not-valid':
+                return 'There was a problem connecting to the server. Please try again later.'
+            default:
+                return 'An unexpected error occurred. Please try again.';
+        }
+    }
+    return error.message;
+  }
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
     try {
       await signIn(loginEmail, loginPassword);
       router.push('/home');
     } catch (err: any) {
-      setError(err.message);
       toast({
         title: "Login Failed",
-        description: err.message,
+        description: getFriendlyErrorMessage(err),
         variant: "destructive",
       })
     } finally {
@@ -52,15 +69,13 @@ export default function LoginPage() {
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
     try {
       await signUp(signUpEmail, signUpPassword, signUpName);
       router.push('/home');
     } catch (err: any) {
-      setError(err.message);
        toast({
         title: "Sign Up Failed",
-        description: err.message,
+        description: getFriendlyErrorMessage(err),
         variant: "destructive",
       })
     } finally {
@@ -70,15 +85,13 @@ export default function LoginPage() {
 
   const handleGoogleSignIn = async () => {
     setLoading(true);
-    setError(null);
     try {
       await signInWithGoogle();
       router.push('/home');
     } catch (err: any) {
-      setError(err.message);
        toast({
         title: "Google Sign-In Failed",
-        description: err.message,
+        description: getFriendlyErrorMessage(err),
         variant: "destructive",
       })
     } finally {
